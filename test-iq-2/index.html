@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test IQ</title>
+<script>try{const t=localStorage.getItem('iq-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Flex:opsz,wght@8..144,400;8..144,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+<style>
+/* Material Design 3 – paleta Google Blue (light / dark) */
+:root{color-scheme:light dark;
+--p:light-dark(#0B57D0,#A8C7FA);--op:light-dark(#FFFFFF,#062E6F);
+--pc:light-dark(#D3E3FD,#0842A0);--opc:light-dark(#041E49,#D3E3FD);
+--sc:light-dark(#C2E7FF,#004A77);--osc:light-dark(#001D35,#C2E7FF);
+--tc:light-dark(#FEEFC3,#5B4300);--otc:light-dark(#3D2E00,#FFE08A);
+--s:light-dark(#F8FAFD,#131314);--sl:light-dark(#FFFFFF,#1E1F20);--scn:light-dark(#F0F4F9,#282A2C);--sh:light-dark(#E1E5EA,#333537);
+--on:light-dark(#1F1F1F,#E3E3E3);--onv:light-dark(#444746,#C4C7C5);
+--ol:light-dark(#747775,#8E918F);--olv:light-dark(#C4C7C5,#444746);
+--err:light-dark(#B3261E,#F2B8B5);--ok:light-dark(#146C2E,#6DD58C);
+--e1:0 1px 2px rgba(0,0,0,.3),0 1px 3px 1px rgba(0,0,0,.15)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{transition:background-color .3s,color .3s}
+.ib{position:relative;overflow:hidden;width:40px;height:40px;border-radius:20px;border:0;background:transparent;color:var(--onv);display:grid;place-items:center;flex:none}
+.ib:hover{background:color-mix(in srgb,var(--on) 8%,transparent)}
+.ib svg{width:24px;height:24px}
+.seg{display:inline-flex;border:1px solid var(--ol);border-radius:20px;overflow:hidden;height:40px}
+.seg button{border:0;background:transparent;padding:0 16px;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--on)}
+.seg button+button{border-left:1px solid var(--ol)}
+.seg button[aria-pressed=true]{background:var(--sc);color:var(--osc)}
+.hero .seg svg{width:18px;height:18px;flex:none;margin:0}
+body{background:var(--s);color:var(--on);font:16px/1.5 Roboto,system-ui,sans-serif;letter-spacing:.01em;min-height:100vh;overflow-x:clip}
+h1,h2,h3{font-family:"Roboto Flex",Roboto,sans-serif;font-weight:400;margin:0 0 .4em;line-height:1.15}
+.ms{font-family:"Material Symbols Rounded";font-size:20px;line-height:1;font-weight:normal;font-style:normal;display:inline-block;-webkit-font-feature-settings:"liga";font-feature-settings:"liga";user-select:none}
+html:not(.icons) .ms{display:none}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+.wrap{max-width:840px;margin:0 auto;padding:16px 16px 48px}
+.screen{display:none}.screen.on{display:block;animation:fade .3s cubic-bezier(.2,0,0,1) both}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* przyciski M3 */
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 24px;border-radius:20px;border:0;font-weight:500;font-size:14px;letter-spacing:.1px;background:var(--p);color:var(--op);transition:box-shadow .2s}
+.btn:hover{box-shadow:var(--e1)}
+.btn.lg{height:56px;padding:0 28px;border-radius:16px;font-size:16px}
+.btn.tonal{background:var(--sc);color:var(--osc)}
+.btn.out{background:transparent;color:var(--p);border:1px solid var(--ol)}
+.btn:disabled{background:color-mix(in srgb,var(--on) 12%,transparent);color:color-mix(in srgb,var(--on) 38%,transparent);box-shadow:none;cursor:default}
+.btn::after,.opt::after{content:"";position:absolute;inset:0;background:currentColor;opacity:0;transition:opacity .15s;pointer-events:none}
+.btn:not(:disabled):hover::after,.opt:hover::after{opacity:.08}
+.rip{position:absolute;border-radius:50%;background:currentColor;opacity:.2;transform:scale(0);animation:rip .5s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+.card{background:var(--sl);border-radius:16px;padding:clamp(20px,4vw,32px);box-shadow:var(--e1)}
+.chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--olv);font-size:14px;font-weight:500;color:var(--onv)}
+.chip.f{background:var(--sc);border-color:transparent;color:var(--osc)}
+.muted{color:var(--onv)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- Top app bar -->
+<style>
+.appbar{position:sticky;top:0;z-index:5;background:var(--s);height:64px;display:flex;align-items:center;gap:12px;padding:0 16px;transition:background .2s}
+.appbar.sc{background:var(--scn)}
+.appbar .ms{font-size:24px;color:var(--p)}
+.appbar h1{font-size:22px;margin:0;flex:1}
+.timer{font-variant-numeric:tabular-nums;display:none}
+.timer.on{display:inline-flex}
+.timer.warn{background:color-mix(in srgb,var(--err) 16%,transparent);color:var(--err)}
+.lp{height:4px;background:var(--sh);border-radius:2px;overflow:hidden;margin:0 16px}
+.lp i{display:block;height:100%;width:0;background:var(--p);border-radius:2px;transition:width .4s cubic-bezier(.2,0,0,1)}
+.lpw{position:sticky;top:64px;z-index:5;background:var(--s);padding-bottom:8px;display:none}
+.lpw.on{display:block}
+</style>
+<header class="appbar" id="bar">
+  <span class="ms">psychology</span><h1>Test IQ</h1>
+  <span class="chip timer" id="timer"><span class="ms">timer</span><span id="tv">20:00</span></span>
+  <button class="ib" id="themeBtn" aria-label="Przełącz motyw" title="Przełącz motyw"></button>
+</header>
+<div class="lpw" id="lpw"><div class="lp" role="progressbar" aria-label="Postęp testu"><i id="prog"></i></div></div>
+
+<div class="wrap">
+
+<!-- START -->
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+.hero h2{font-size:clamp(32px,6vw,45px)}
+.hero svg{width:100%;height:auto;display:block}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0}
+.fact{background:var(--scn);border-radius:12px;padding:14px 12px}
+.fact b{display:block;font:600 24px "Roboto Flex",Roboto,sans-serif;color:var(--p)}
+.fact span{font-size:13px;color:var(--onv)}
+.types{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.note{display:flex;gap:10px;font-size:13px;color:var(--onv);margin-top:20px}
+@media(max-width:680px){.hero{grid-template-columns:minmax(0,1fr)}.hero svg{max-width:300px;margin:0 auto}}
+</style>
+<section id="start" class="screen on">
+  <div class="card hero">
+    <div>
+      <h2>Sprawdź swoje myślenie logiczne</h2>
+      <p class="muted">20 zadań o rosnącej trudności: ciągi liczbowe, analogie, wnioskowanie i matryce w stylu Ravena. Na każde pytanie wybierasz jedną z czterech odpowiedzi.</p>
+      <div class="facts">
+        <div class="fact"><b>20</b><span>pytań</span></div>
+        <div class="fact"><b>20 min</b><span>limit czasu</span></div>
+        <div class="fact"><b>9</b><span>matryc 3×3</span></div>
+      </div>
+      <div class="types"><span class="chip">Ciągi</span><span class="chip">Analogie</span><span class="chip">Logika</span><span class="chip">Matryce</span></div>
+      <p class="muted" style="font-size:14px;margin:0 0 8px">Motyw</p>
+      <div class="seg" id="seg" role="group" aria-label="Wybór motywu" style="margin-bottom:24px">
+        <button data-t="light" aria-pressed="false"></button><button data-t="dark" aria-pressed="false"></button>
+      </div><br>
+      <button class="btn lg" id="go"><span class="ms">play_arrow</span>Rozpocznij test</button>
+      <p class="note"><span class="ms">info</span>Test ma charakter poglądowy i rozrywkowy. Nie zastępuje standaryzowanego badania psychologicznego.</p>
+    </div>
+    <svg viewBox="0 0 280 280" aria-hidden="true">
+      <rect width="280" height="280" rx="28" fill="var(--pc)"/>
+      <g fill="none" stroke="var(--opc)" stroke-width="4" stroke-linejoin="round">
+        <circle cx="60" cy="60" r="18"/><rect x="122" y="42" width="36" height="36"/><polygon points="220,40 240,78 200,78"/>
+        <circle cx="60" cy="140" r="24"/><rect x="116" y="116" width="48" height="48"/><polygon points="220,112 246,166 194,166"/>
+        <circle cx="60" cy="220" r="30"/><rect x="110" y="190" width="60" height="60"/>
+      </g>
+      <rect x="186" y="186" width="68" height="68" rx="14" fill="var(--p)"/>
+      <text x="220" y="234" text-anchor="middle" font-family="Roboto,sans-serif" font-size="40" font-weight="700" fill="var(--op)">?</text>
+    </svg>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<style>
+.meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.meta .n{font:500 14px Roboto;color:var(--onv);margin-left:auto}
+.q{font:400 clamp(18px,3vw,22px)/1.35 "Roboto Flex",Roboto,sans-serif;margin:0 0 18px}
+.figw{background:var(--scn);border-radius:16px;padding:16px;margin-bottom:18px}
+.fig{display:block;margin:0 auto;width:100%;max-width:330px;height:auto;color:var(--on)}
+.cb{fill:var(--s);stroke:var(--olv);stroke-width:1.5}
+.cq{fill:var(--pc);stroke:var(--p);stroke-width:2;stroke-dasharray:6 5}
+.qm{fill:var(--opc);font:700 38px Roboto,sans-serif}
+.dotc{fill:var(--p)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;text-align:left;background:var(--s);border:1px solid var(--olv);border-radius:12px;padding:10px 16px;min-height:64px;transition:background .15s,border-color .15s}
+.opt.sel{background:var(--sc);border-color:var(--sc);color:var(--osc)}
+.radio{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--onv);display:grid;place-items:center}
+.opt.sel .radio{border-color:var(--p)}
+.opt.sel .radio::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--p)}
+.opt .l{flex:none;font:500 14px Roboto;color:var(--onv);width:16px}
+.opt svg{width:68px;height:68px;flex:none;color:var(--on)}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px;flex-wrap:wrap}
+.qbox{transition:opacity .2s,transform .2s cubic-bezier(.2,0,0,1)}
+.qbox.out{opacity:0;transform:translateX(-20px)}
+.kbd{font-size:13px;color:var(--onv)}
+@media(max-width:560px){.opts{grid-template-columns:minmax(0,1fr)}.opt svg{width:56px;height:56px}.kbd{display:none}}
+</style>
+<section id="quiz" class="screen">
+  <div class="card">
+    <div class="qbox" id="qbox"></div>
+    <div class="nav"><span class="kbd">A–D lub 1–4 wybiera odpowiedź, Enter – dalej</span><button class="btn" id="next" disabled>Dalej<span class="ms">arrow_forward</span></button></div>
+  </div>
+</section>
+
+<!-- RESULT -->
+<style>
+.res{text-align:center}
+.big{font:600 clamp(72px,18vw,112px)/1 "Roboto Flex",Roboto,sans-serif;color:var(--p);margin:8px 0}
+.res h2{font-size:clamp(22px,4vw,28px)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0;text-align:left}
+#gauss{width:100%;height:auto;display:block;margin:8px 0}
+.g-area{fill:var(--scn)}.g-mid{fill:var(--pc)}.g-you{fill:color-mix(in srgb,var(--p) 22%,transparent)}
+.g-line{fill:none;stroke:var(--p);stroke-width:2.5}.g-axis{stroke:var(--olv)}
+.g-t{fill:var(--onv);font:12px Roboto,sans-serif}.g-m{stroke:var(--p);stroke-width:2;stroke-dasharray:5 4}
+.g-pin{fill:var(--p)}.g-pt{fill:var(--op);font:700 14px Roboto,sans-serif}
+.warn{display:flex;gap:12px;text-align:left;background:var(--tc);color:var(--otc);border-radius:12px;padding:14px 16px;font-size:14px;margin:18px 0}
+.warn .ms{font-size:22px}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.rev{display:none;margin-top:16px}.rev.on{display:block}
+.rev h2{font-size:24px;margin:16px 4px}
+.ri{background:var(--sl);border-radius:12px;padding:16px;margin-bottom:12px;border:1px solid var(--olv)}
+.ri h3{font:500 16px Roboto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ri .y{color:var(--ok)}.ri .nn{color:var(--err)}
+.ri p{margin:6px 0;font-size:15px}
+.ri .figw{max-width:360px;padding:10px}
+.ans{display:inline-flex;align-items:center;gap:6px;vertical-align:middle}
+.ans svg{width:44px;height:44px;color:var(--on)}
+</style>
+<section id="result" class="screen">
+  <div class="card res">
+    <span class="chip f"><span class="ms">insights</span>Orientacyjny wynik</span>
+    <div class="big" id="iq">0</div>
+    <h2 id="label"></h2>
+    <p class="muted" id="interp" style="max-width:600px;margin:0 auto"></p>
+    <div class="stats">
+      <div class="fact"><b id="sOk">0/20</b><span>poprawne</span></div>
+      <div class="fact"><b id="sTime">0:00</b><span>czas</span></div>
+      <div class="fact"><b id="sPct">0%</b><span>percentyl*</span></div>
+    </div>
+    <svg id="gauss" viewBox="0 0 640 240" role="img" aria-label="Krzywa rozkładu IQ z zaznaczonym wynikiem"></svg>
+    <div class="warn"><span class="ms">warning</span><div><b>Ważne:</b> to test poglądowy i rozrywkowy. Wynik jest szacunkiem z 20 zadań: liczą się poprawne odpowiedzi (trudniejsze ważą więcej) i niewielki bonus za czas. To nie jest pomiar ilorazu inteligencji – taki daje tylko standaryzowany test przeprowadzony przez psychologa. *Percentyl dotyczy teoretycznego rozkładu (średnia 100, odchylenie 15), a nie prawdziwej grupy badanych.</div></div>
+    <div class="actions">
+      <button class="btn out" id="showRev"><span class="ms">visibility</span><span id="revT">Pokaż poprawne odpowiedzi</span></button>
+      <button class="btn" id="again"><span class="ms">replay</span>Rozwiąż ponownie</button>
+    </div>
+  </div>
+  <div class="rev" id="rev"></div>
+</section>
+
+</div>
+
+<script>
+{
+// ---------- Rysowanie SVG ----------
+const st='stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
+const fl=f=>f===1?'fill="currentColor"':f===2?'fill="currentColor" fill-opacity=".3"':'fill="none"';
+const pts=(n,cx,cy,r)=>Array.from({length:n},(_,i)=>{const a=(-90+360*i/n)*Math.PI/180;return (cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1)}).join(' ');
+const shape=(t,cx,cy,r,f=0)=>t==='circle'?`<circle cx="${cx}" cy="${cy}" r="${r}" ${st} ${fl(f)}/>`
+ :t==='square'?`<rect x="${cx-r*.88}" y="${cy-r*.88}" width="${r*1.76}" height="${r*1.76}" ${st} ${fl(f)}/>`
+ :t==='triangle'?`<polygon points="${pts(3,cx,cy+r*.18,r*1.12)}" ${st} ${fl(f)}/>`
+ :t==='hex'?`<polygon points="${pts(6,cx,cy,r)}" ${st} ${fl(f)}/>`
+ :`<polygon points="${pts(5,cx,cy,r)}" ${st} ${fl(f)}/>`;
+const svgw=(w,h,inner,cls='fig')=>`<svg class="${cls}" viewBox="0 0 ${w} ${h}" aria-hidden="true">${inner}</svg>`;
+const grid=cells=>{const s=90;return svgw(s*3,s*3,cells.map((c,i)=>{const x=(i%3)*s,y=Math.floor(i/3)*s;
+  return c===null?`<rect class="cq" x="${x+3}" y="${y+3}" width="${s-6}" height="${s-6}" rx="12"/><text class="qm" x="${x+s/2}" y="${y+s/2+13}" text-anchor="middle">?</text>`
+  :`<rect class="cb" x="${x+3}" y="${y+3}" width="${s-6}" height="${s-6}" rx="12"/>${c(x+s/2,y+s/2)}`}).join(''))};
+const single=f=>svgw(90,90,f(45,45),'');
+const build=(fn,missing=8)=>{const a=[];for(let r=0;r<3;r++)for(let c=0;c<3;c++)a.push(r*3+c===missing?null:fn(r,c));return a};
+
+// elementy matryc
+const one=(t,r=22,f=0)=>(x,y)=>shape(t,x,y,r,f);
+const arrow=a=>(x,y)=>`<g transform="rotate(${a} ${x} ${y})"><line x1="${x}" y1="${y+24}" x2="${x}" y2="${y-24}" ${st}/><polyline points="${x-11},${y-12} ${x},${y-24} ${x+11},${y-12}" ${st} fill="none"/></g>`;
+const many=(t,k)=>(x,y)=>{const r=k===1?14:k===2?11:9,g=r*2+6;let o='';for(let i=0;i<k;i++)o+=shape(t,x+(i-(k-1)/2)*g,y,r);return o};
+const corner=[[-1,-1],[1,-1],[1,1],[-1,1]];
+const dot=p=>(x,y)=>`<rect x="${x-26}" y="${y-26}" width="52" height="52" rx="4" ${st} fill="none"/><circle class="dotc" cx="${x+corner[p][0]*14}" cy="${y+corner[p][1]*14}" r="7"/>`;
+const lines=set=>(x,y)=>{const a=24,sg={T:[-a,-a,a,-a],R:[a,-a,a,a],B:[-a,a,a,a],L:[-a,-a,-a,a],D:[-a,-a,a,a]};
+  let o=`<rect x="${x-a}" y="${y-a}" width="${2*a}" height="${2*a}" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="1.5" stroke-dasharray="3 4"/>`;
+  for(const k of set){const s=sg[k];o+=`<line x1="${x+s[0]}" y1="${y+s[1]}" x2="${x+s[2]}" y2="${y+s[3]}" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>`}return o};
+const DICE={1:[[0,0]],2:[[-1,-1],[1,1]],3:[[-1,-1],[0,0],[1,1]],4:[[-1,-1],[1,-1],[-1,1],[1,1]],5:[[-1,-1],[1,-1],[0,0],[-1,1],[1,1]]};
+const dice=(t,n)=>(x,y)=>shape(t,x,y,30)+DICE[n].map(([a,b])=>`<circle class="dotc" cx="${x+a*10}" cy="${y+b*10}" r="3.6"/>`).join('');
+
+const SH=['circle','square','triangle'];
+const M={
+ rows:build((r,c)=>one(SH[r])),
+ size:build((r,c)=>one(SH[r],[11,18,26][c])),
+ arrow:build((r,c)=>arrow(90*c+45*r)),
+ add:[['T'],['L'],['T','L'],['R'],['B'],['R','B'],['D'],['T','R'],null].map(s=>s&&lines(s)),
+ count:build((r,c)=>many(SH[(r+c)%3],c+1)),
+ fill:build((r,c)=>one(SH[(r+c)%3],22,(r+2*c)%3)),
+ dot:build((r,c)=>dot((r+c)%4)),
+ xor:[['T','L'],['T','R'],['L','R'],['B','D'],['B','L'],['D','L'],['T','D'],['R','D'],null].map(s=>s&&lines(s)),
+ dice:build((r,c)=>dice(['circle','square','hex'][(r+c)%3],r+c+1))
+};
+const MQ='Która odpowiedź pasuje w puste pole matrycy?';
+
+// ---------- 20 pytań (rosnąca trudność) ----------
+const Q=[
+{t:'Ciąg liczbowy',d:1,q:'Jaka liczba powinna zastąpić znak zapytania?  2, 4, 6, 8, ?',o:['9','10','12','14'],a:1,e:'Każda kolejna liczba jest większa o 2, więc po 8 jest 10.'},
+{t:'Matryca',d:1,q:MQ,m:'rows',o:[one('circle'),one('square'),one('pent'),one('triangle')],v:1,a:3,e:'W każdym wierszu powtarza się ta sama figura. Ostatni wiersz to trójkąty.'},
+{t:'Analogia słowna',d:1,q:'Ptak ma się do gniazda tak, jak pszczoła do…',o:['miodu','ula','kwiatu','roju'],a:1,e:'Gniazdo to dom ptaka, a ul to dom pszczoły. Rój to grupa pszczół, a nie miejsce.'},
+{t:'Matryca',d:1,q:MQ,m:'size',o:[one('triangle',18),one('square',26),one('triangle',26),one('triangle',11)],v:1,a:2,e:'Wiersz wyznacza kształt, a kolumna wielkość (mała, średnia, duża). Brakuje dużego trójkąta.'},
+{t:'Ciąg liczbowy',d:1,q:'Uzupełnij ciąg:  3, 6, 12, 24, ?',o:['30','36','42','48'],a:3,e:'Każda liczba to podwojenie poprzedniej: 24 × 2 = 48.'},
+{t:'Analogia logiczna',d:1,q:'Zegar ma się do czasu tak, jak termometr do…',o:['temperatury','ciepła','rtęci','pogody'],a:0,e:'Zegar mierzy czas, a termometr temperaturę. Ciepło i pogoda są z nią związane, ale to nie wielkość mierzona.'},
+{t:'Matryca',d:2,q:MQ,m:'arrow',o:[arrow(90),arrow(270),arrow(180),arrow(315)],v:1,a:1,e:'W każdym wierszu strzałka obraca się o 90° zgodnie z ruchem wskazówek zegara, a każdy wiersz zaczyna się o 45° dalej. Ostatni wiersz: prawo, dół, lewo.'},
+{t:'Ciąg liczbowy',d:2,q:'Uzupełnij ciąg:  1, 1, 2, 3, 5, 8, ?',o:['11','12','13','15'],a:2,e:'Każda liczba to suma dwóch poprzednich (ciąg Fibonacciego): 5 + 8 = 13.'},
+{t:'Matryca',d:2,q:MQ,m:'add',o:[lines(['T','R']),lines(['D','T','R']),lines(['D','T']),lines(['D','T','R','B'])],v:1,a:1,e:'Trzecie pole w wierszu to suma linii z dwóch pierwszych pól. Przekątna + góra i prawa krawędź.'},
+{t:'Wnioskowanie',d:2,q:'Wszystkie róże są kwiatami. Niektóre kwiaty szybko więdną. Co na pewno wynika z tych zdań?',o:['Wszystkie róże szybko więdną','Niektóre róże szybko więdną','Żadna róża nie więdnie szybko','Z tych zdań nic takiego nie wynika na pewno'],a:3,e:'Kwiaty, które szybko więdną, mogą w ogóle nie być różami. Przesłanki nie mówią nic pewnego o różach.'},
+{t:'Matryca',d:2,q:MQ,m:'count',o:[many('circle',3),many('square',2),many('triangle',3),many('square',3)],v:1,a:3,e:'W każdym wierszu i kolumnie każdy kształt występuje raz, a liczba figur to numer kolumny (1, 2, 3). Brakuje trzech kwadratów.'},
+{t:'Ciąg liczbowy',d:2,q:'Uzupełnij ciąg:  2, 6, 12, 20, 30, ?',o:['42','40','44','36'],a:0,e:'Różnice rosną: +4, +6, +8, +10, teraz +12, więc 42. To także iloczyny 1·2, 2·3, … 6·7.'},
+{t:'Matryca',d:2,q:MQ,m:'fill',o:[one('square',22,1),one('circle',22,0),one('square',22,0),one('square',22,2)],v:1,a:2,e:'Działają dwie niezależne reguły: w każdym wierszu i kolumnie jest jedno koło, kwadrat i trójkąt oraz po jednej figurze pustej, pełnej i półprzezroczystej. Brakuje pustego kwadratu.'},
+{t:'Ciąg literowy',d:3,q:'Uzupełnij ciąg liter (alfabet łaciński, bez polskich znaków):  B, E, I, N, ?',o:['T','S','U','R'],a:0,e:'Odstępy rosną o 1: B→E (+3), E→I (+4), I→N (+5), N→T (+6).'},
+{t:'Matryca',d:3,q:MQ,m:'dot',o:[dot(1),dot(3),dot(0),dot(2)],v:1,a:2,e:'W wierszu kropka przesuwa się o jeden narożnik zgodnie z ruchem wskazówek zegara, a każdy wiersz zaczyna się o narożnik dalej. W ostatnim polu trafia w lewy górny róg.'},
+{t:'Ciąg liczbowy',d:3,q:'Uzupełnij ciąg:  5, 11, 23, 47, ?',o:['93','94','96','95'],a:3,e:'Każda liczba to poprzednia razy 2 plus 1: 47 × 2 + 1 = 95.'},
+{t:'Zadanie logiczne',d:3,q:'3 koty łapią 3 myszy w 3 minuty. Ile kotów, pracując w tym samym tempie, złapie 100 myszy w 100 minut?',o:['3','33','100','300'],a:0,e:'Jeden kot łapie jedną mysz na 3 minuty, więc w 100 minut około 33⅓. Trzy koty złapią 100.'},
+{t:'Matryca',d:3,q:MQ,m:'xor',o:[lines(['D']),lines(['T','R','D']),lines(['T','R','B']),lines(['T','R'])],v:1,a:3,e:'Nakładamy dwa pierwsze pola: linie wspólne znikają, różne zostają. W ostatnim wierszu wspólna jest przekątna, więc zostaje góra i prawa krawędź.'},
+{t:'Ciąg liczbowy',d:3,q:'Uzupełnij ciąg:  1, 2, 6, 24, 120, ?',o:['240','600','720','840'],a:2,e:'Mnożymy kolejno przez 2, 3, 4, 5, a teraz przez 6: 120 × 6 = 720.'},
+{t:'Matryca',d:3,q:MQ,m:'dice',o:[dice('square',4),dice('hex',5),dice('square',5),dice('circle',5)],v:1,a:2,e:'Kształty zewnętrzne tworzą wzór, w którym każdy występuje raz w wierszu i kolumnie. Liczba kropek rośnie o 1 w prawo i w dół (ostatni wiersz: 3, 4, 5). Brakuje kwadratu z pięcioma kropkami.'}
+];
+
+// ---------- Stan ----------
+const TOTAL=20*60,L='ABCD',$=id=>document.getElementById(id);
+let cur=0,ans=[],left=TOTAL,tick=null;
+const lvl=['','Łatwe','Średnie','Trudne'];
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const show=id=>{for(const s of document.querySelectorAll('.screen'))s.classList.toggle('on',s.id===id);
+  const q=id==='quiz';$('timer').classList.toggle('on',q);$('lpw').classList.toggle('on',q);scrollTo({top:0,behavior:'smooth'})};
+const fig=q=>q.m?`<div class="figw">${grid(M[q.m])}</div>`:'';
+
+function render(){
+  const q=Q[cur];
+  $('prog').style.width=(cur/Q.length*100)+'%';
+  $('next').innerHTML=(cur===Q.length-1?'Zakończ test<span class="ms">check</span>':'Dalej<span class="ms">arrow_forward</span>');
+  $('next').disabled=ans[cur]==null;
+  $('qbox').innerHTML=`<div class="meta"><span class="chip f">${q.t}</span><span class="chip">${lvl[q.d]}</span><span class="n">Pytanie ${cur+1} z ${Q.length}</span></div>
+   <p class="q">${q.q}</p>${fig(q)}
+   <div class="opts" role="radiogroup">${q.o.map((o,i)=>`<button class="opt${ans[cur]===i?' sel':''}" role="radio" data-i="${i}" aria-checked="${ans[cur]===i}"><span class="radio"></span><span class="l">${L[i]}</span>${q.v?single(o):`<span>${o}</span>`}</button>`).join('')}</div>`;
+}
+function pick(i){ans[cur]=i;for(const b of document.querySelectorAll('.opt')){const on=+b.dataset.i===i;b.classList.toggle('sel',on);b.setAttribute('aria-checked',on)}$('next').disabled=false}
+function next(){if(ans[cur]==null)return;if(cur===Q.length-1)return finish();const b=$('qbox');b.classList.add('out');setTimeout(()=>{cur++;render();b.classList.remove('out')},200)}
+function start(){
+  cur=0;ans=[];left=TOTAL;clearInterval(tick);
+  $('tv').textContent=fmt(left);$('timer').classList.remove('warn');
+  $('rev').classList.remove('on');$('revT').textContent='Pokaż poprawne odpowiedzi';
+  render();show('quiz');
+  tick=setInterval(()=>{left--;$('tv').textContent=fmt(Math.max(left,0));if(left<=60)$('timer').classList.add('warn');if(left<=0)finish()},1000);
+}
+
+// ---------- Wynik ----------
+const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
+const pct=iq=>Math.round(50*(1+erf((iq-100)/15/Math.SQRT2)));
+function finish(){
+  clearInterval(tick);const used=TOTAL-Math.max(left,0);
+  let pts=0,max=0,ok=0;
+  Q.forEach((q,i)=>{max+=q.d;if(ans[i]===q.a){pts+=q.d;ok++}});
+  const bonus=pts>=max/2?Math.round(6*Math.max(left,0)/TOTAL):0;
+  const iq=Math.max(55,Math.min(150,Math.round(70+pts/max*70+bonus)));
+  $('sOk').textContent=ok+'/'+Q.length;$('sTime').textContent=fmt(used);
+  const p=pct(iq);$('sPct').textContent=(p<1?'<1':p>99?'>99':p)+'%';
+  const bands=[[70,'Wynik wyraźnie poniżej średniej testu','Większość zadań sprawiła trudność. Łamigłówki logiczne to umiejętność, którą da się wyćwiczyć – spróbuj ponownie na spokojnie, dokładnie czytając polecenia.'],
+   [85,'Wynik poniżej średniej','Proste zależności rozpoznajesz, trudniejsze wzorce jeszcze umykają. Regularne rozwiązywanie zagadek szybko poprawia wyniki.'],
+   [100,'Wynik w granicach przeciętnej','Dobrze radzisz sobie z podstawowymi regułami. W trudniejszych matrycach pomaga szukanie dwóch reguł naraz – np. kształtu i liczby.'],
+   [115,'Wynik powyżej przeciętnej','Sprawnie wychwytujesz wzorce i wnioskujesz logicznie. Zostały najtrudniejsze zadania – porównaj odpowiedzi z wyjaśnieniami.'],
+   [130,'Wynik wysoki','Świetnie radzisz sobie z abstrakcyjnymi regułami, także złożonymi, i z większością najtrudniejszych zadań.'],
+   [999,'Wynik bardzo wysoki','Prawie bezbłędnie i szybko. W tym teście trudno o lepszy wynik – pamiętaj jednak, że 20 zadań to zabawa, a nie diagnoza.']];
+  const b=bands.find(x=>iq<x[0]);$('label').textContent=b[1];$('interp').textContent=b[2];
+  show('result');count(iq);gauss(iq);review();
+}
+function count(iq){const el=$('iq'),t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1100);el.textContent=Math.round(55+(iq-55)*(1-(1-k)**3));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function gauss(iq){
+  const W=640,base=186,lo=55,hi=145,x0=30,x1=610,X=v=>x0+(v-lo)/(hi-lo)*(x1-x0),Y=v=>base-Math.exp(-((v-100)**2)/450)*140;
+  const area=(a,b)=>{let s=`M${X(a)},${base}`;for(let v=a;v<=b;v+=.5)s+=`L${X(v).toFixed(1)},${Y(v).toFixed(1)}`;return s+`L${X(b)},${base}Z`};
+  let d='';for(let v=lo;v<=hi;v+=.5)d+=(v===lo?'M':'L')+X(v).toFixed(1)+','+Y(v).toFixed(1);
+  const v=Math.max(lo,Math.min(hi,iq)),mx=X(v),lx=Math.max(64,Math.min(W-64,mx));
+  const ticks=[55,70,85,100,115,130,145].map(t=>`<line class="g-axis" x1="${X(t)}" y1="${base}" x2="${X(t)}" y2="${base+6}"/><text class="g-t" x="${X(t)}" y="${base+22}" text-anchor="middle">${t}</text>`).join('');
+  const lab=[[77.5,'14%'],[92.5,'34%'],[107.5,'34%'],[122.5,'14%']].map(([c,t])=>`<text class="g-t" x="${X(c)}" y="${base-10}" text-anchor="middle">${t}</text>`).join('');
+  $('gauss').innerHTML=`<path class="g-area" d="${area(lo,hi)}"/><path class="g-mid" d="${area(85,115)}"/><path class="g-you" d="${area(lo,v)}"/>
+   <path class="g-line" d="${d}"/><line class="g-axis" x1="${x0}" y1="${base}" x2="${x1}" y2="${base}"/>${ticks}${lab}
+   <line class="g-m" x1="${mx}" y1="${base}" x2="${mx}" y2="30"/><circle class="g-pin" cx="${mx}" cy="${Y(v)}" r="6"/>
+   <rect class="g-pin" x="${lx-50}" y="2" width="100" height="28" rx="14"/><text class="g-pt" x="${lx}" y="21" text-anchor="middle">Ty: ${iq}</text>
+   <text class="g-t" x="${W/2}" y="236" text-anchor="middle">Rozkład teoretyczny IQ (średnia 100, odchylenie 15); wyróżniony przedział 85–115</text>`;
+}
+function review(){
+  const a1=(q,i)=>i==null?'<i>brak odpowiedzi</i>':q.v?`<span class="ans">${L[i]} ${single(q.o[i])}</span>`:`<b>${L[i]}</b> – ${q.o[i]}`;
+  $('rev').innerHTML='<h2>Odpowiedzi i wyjaśnienia</h2>'+Q.map((q,i)=>{const g=ans[i]===q.a;return `<div class="ri">
+   <h3><span class="ms ${g?'y':'nn'}">${g?'check_circle':'cancel'}</span>${i+1}. ${q.t} <span class="chip">${lvl[q.d]}</span></h3>
+   <p>${q.q}</p>${fig(q)}<p class="muted">Twoja odpowiedź: ${a1(q,ans[i])}</p><p>Poprawna: ${a1(q,q.a)}</p><p class="muted">${q.e}</p></div>`}).join('');
+}
+
+// ---------- Zdarzenia ----------
+$('go').addEventListener('click',start);$('again').addEventListener('click',start);$('next').addEventListener('click',next);
+$('qbox').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)pick(+b.dataset.i)});
+$('showRev').addEventListener('click',()=>{const on=$('rev').classList.toggle('on');$('revT').textContent=on?'Ukryj odpowiedzi':'Pokaż poprawne odpowiedzi';if(on)$('rev').scrollIntoView({behavior:'smooth'})});
+addEventListener('keydown',e=>{if(!$('quiz').classList.contains('on'))return;const k=e.key.toUpperCase();let i='ABCD'.indexOf(k);if(i<0)i='1234'.indexOf(k);if(i>=0&&k.length===1){pick(i);return}if(e.key==='Enter'&&!$('next').disabled){e.preventDefault();next()}});
+addEventListener('scroll',()=>$('bar').classList.toggle('sc',scrollY>4),{passive:true});
+// ---------- Motyw jasny / ciemny ----------
+const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
+const curTheme=()=>document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+function setTheme(t,save){
+  document.documentElement.dataset.theme=t;
+  if(save)try{localStorage.setItem('iq-theme',t)}catch(e){}
+  $('themeBtn').innerHTML=t==='dark'?SUN:MOON;
+  $('themeBtn').setAttribute('aria-label',t==='dark'?'Włącz jasny motyw':'Włącz ciemny motyw');
+  for(const b of $('seg').children)b.setAttribute('aria-pressed',b.dataset.t===t);
+}
+$('seg').children[0].innerHTML=SUN+'Jasny';$('seg').children[1].innerHTML=MOON+'Ciemny';
+$('themeBtn').addEventListener('click',()=>setTheme(curTheme()==='dark'?'light':'dark',true));
+$('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setTheme(b.dataset.t,true)});
+setTheme(curTheme(),false);
+// ikony pokazujemy dopiero po wczytaniu fontu (offline nie pojawią się nazwy ikon)
+document.fonts?.load('24px "Material Symbols Rounded"','timer').then(f=>{if(f.length)document.documentElement.classList.add('icons')}).catch(()=>{});
+// efekt ripple (Material)
+addEventListener('pointerdown',e=>{const b=e.target.closest('.btn,.opt');if(!b||b.disabled)return;const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height),sp=document.createElement('span');
+  sp.className='rip';sp.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;b.appendChild(sp);setTimeout(()=>sp.remove(),520)});
+}
+</script>
+</body>
+</html>
