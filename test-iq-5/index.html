@@ -789,15 +789,7 @@ tbody td { background-color: #000000; color: var(--body-text); }
             <p><strong data-i18n="time_text">Time: 20 minutes.</strong></p>
             <hr>
 
-            <div class="form-group">
-                <label for="lang-select" data-i18n="lang_label">Language:</label>
-                <select id="lang-select" onchange="app.changeLanguage(this.value)">
-                    <option value="pl" selected>Polski</option>
-                    <option value="en">English</option>
-                    <option value="ru">Русский</option>
-                    <option value="id">Bahasa Indonesia</option>
-                </select>
-            </div>
+
 
             <div class="form-group">
                 <label for="user-age" data-i18n="age_label">Age:</label>
@@ -934,7 +926,6 @@ const TRANSLATIONS = {
 
         start_btn: "Start",
 
-        lang_label: "Język:",
         result_age_label: "Wiek",
 
         wiki_url: "https://pl.wikipedia.org/wiki/Matryce_post%C4%99puj%C4%85ce_Ravena",
@@ -1263,7 +1254,6 @@ function getAnswers() {
                 totalScore: document.getElementById('total-raw-score'),
                 timeTaken: document.getElementById('time-taken'),
                 confirmModal: document.getElementById('confirm-modal'),
-                langSelect: document.getElementById('lang-select'),
                 userAge: document.getElementById('user-age'),
                 modalTitle: document.getElementById('modal-title'),
                 modalMessage: document.getElementById('modal-message'),
@@ -1305,12 +1295,8 @@ function getAnswers() {
         }
 
         determineLanguage() {
-            let lang = readStorage('raven_lang');
-            if (!lang) lang = (navigator.language || navigator.userLanguage || 'en').substring(0, 2);
-            if (TRANSLATIONS[lang]) this.currentLang = lang;
-            else this.currentLang = 'en';
-            document.documentElement.lang = this.currentLang;
-            if (this.dom.langSelect) this.dom.langSelect.value = this.currentLang;
+            this.currentLang = 'pl';
+            document.documentElement.lang = 'pl';
         }
 
         t(key) {
@@ -1327,15 +1313,8 @@ function getAnswers() {
             }
         }
 
-        changeLanguage(lang) {
-            writeStorage('raven_lang', lang);
-            this.currentLang = lang;
-            document.documentElement.lang = lang;
-            this.applyTranslations();
-            this.updateMetaTitle();
-            this.updateWikiLink();
-            if (this.testActive) this.renderQuestion();
-            if (!this.screens.result.classList.contains('hidden')) this.calculateResults();
+        changeLanguage() {
+            /* single-language build: always Polish */
         }
 
         applyTranslations() {
