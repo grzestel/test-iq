@@ -729,7 +729,15 @@
         }
       }
       while (distractors.length < 3) {
-        distractors.push({ ...answer, rot: (answer.rot + 45 * (distractors.length + 1)) % 360 });
+        const extra = { ...answer, rot: (answer.rot + 45 * (distractors.length + 1)) % 360 };
+        const ek = cfgKey(extra);
+        if (!seen.has(ek)) { seen.add(ek); distractors.push(extra); }
+        else if (distractors.length < 3) {
+          // ostateczny fallback: zmień count jeśli rot się koliduje
+          const extra2 = { ...answer, count: ((answer.count % 4) + 1 + distractors.length) };
+          const ek2 = cfgKey(extra2);
+          if (!seen.has(ek2)) { seen.add(ek2); distractors.push(extra2); }
+        }
       }
 
       const options = shuffle([answer, ...distractors]);
