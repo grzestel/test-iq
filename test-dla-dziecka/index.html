@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zagadki dla bystrzaków</title>
+<script>try{const t=localStorage.getItem('iq-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* Material Design 3 – paleta Google Blue (light / dark) */
+:root{color-scheme:light dark;
+--p:light-dark(#0B57D0,#A8C7FA);--op:light-dark(#FFFFFF,#062E6F);
+--pc:light-dark(#D3E3FD,#0842A0);--opc:light-dark(#041E49,#D3E3FD);
+--sc:light-dark(#C2E7FF,#004A77);--osc:light-dark(#001D35,#C2E7FF);
+--s:light-dark(#F8FAFD,#131314);--sl:light-dark(#FFFFFF,#1E1F20);--scn:light-dark(#F0F4F9,#282A2C);
+--on:light-dark(#1F1F1F,#E3E3E3);--onv:light-dark(#444746,#C4C7C5);
+--ol:light-dark(#747775,#8E918F);--olv:light-dark(#C4C7C5,#444746);
+--okc:light-dark(#C4EED0,#0F5223);--ok:light-dark(#146C2E,#6DD58C);
+--errc:light-dark(#F9DEDC,#8C1D18);--err:light-dark(#B3261E,#F2B8B5);
+--star:light-dark(#F9AB00,#FDD663);--e1:0 1px 2px rgba(0,0,0,.3),0 1px 3px 1px rgba(0,0,0,.15)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--s);color:var(--on);font:18px/1.5 Nunito,Roboto,system-ui,sans-serif;min-height:100vh;overflow-x:clip;transition:background-color .3s,color .3s}
+h1,h2{font-weight:800;line-height:1.15;margin:0 0 .4em}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:8px 16px 48px}
+.screen{display:none}.screen.on{display:block;animation:fade .3s cubic-bezier(.2,0,0,1) both}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:56px;padding:0 32px;border-radius:28px;border:0;font-weight:800;font-size:18px;background:var(--p);color:var(--op);transition:box-shadow .2s}
+.btn:hover{box-shadow:var(--e1)}
+.btn.out{background:transparent;color:var(--p);border:1px solid var(--ol)}
+.card{background:var(--sl);border-radius:24px;padding:clamp(20px,4vw,32px);box-shadow:var(--e1)}
+.muted{color:var(--onv)}
+.rip{position:absolute;border-radius:50%;background:currentColor;opacity:.2;transform:scale(0);animation:rip .5s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.appbar{height:64px;display:flex;align-items:center;gap:12px;padding:0 16px;max-width:760px;margin:0 auto}
+.appbar h1{font-size:22px;margin:0;flex:1}
+.ib{position:relative;overflow:hidden;width:44px;height:44px;border-radius:22px;border:0;background:transparent;color:var(--onv);display:grid;place-items:center}
+.ib:hover{background:color-mix(in srgb,var(--on) 8%,transparent)}
+.ib svg{width:24px;height:24px}
+.stars-top{display:none;align-items:center;gap:4px;font-weight:800;color:var(--on)}
+.stars-top.on{display:inline-flex}
+.stars-top svg{width:22px;height:22px;color:var(--star)}
+.lp{height:8px;background:var(--scn);border-radius:4px;overflow:hidden;margin:0 0 16px}
+.lp i{display:block;height:100%;width:0;background:var(--p);border-radius:4px;transition:width .4s cubic-bezier(.2,0,0,1)}
+</style>
+<header class="appbar">
+  <h1>Zagadki dla bystrzaków</h1>
+  <span class="stars-top" id="pts"></span>
+  <button class="ib" id="themeBtn" aria-label="Przełącz motyw"></button>
+</header>
+
+<div class="wrap">
+
+<style>
+.hero{text-align:center}
+.hero svg{width:min(300px,80%);height:auto;display:block;margin:0 auto 16px}
+.hero h2{font-size:clamp(28px,6vw,40px)}
+.hero p{max-width:520px;margin:0 auto 24px}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 28px}
+.rules div{background:var(--scn);border-radius:16px;padding:12px 8px;font-size:15px}
+.rules b{display:block;font-size:26px;color:var(--p)}
+</style>
+<section id="start" class="screen on">
+  <div class="card hero">
+    <svg viewBox="0 0 300 160" aria-hidden="true">
+      <rect x="0" y="0" width="300" height="160" rx="28" fill="var(--pc)"/>
+      <g fill="none" stroke="var(--opc)" stroke-width="5" stroke-linejoin="round">
+        <circle cx="60" cy="80" r="28"/><rect x="122" y="52" width="56" height="56" rx="6"/>
+      </g>
+      <rect x="208" y="48" width="64" height="64" rx="16" fill="var(--p)"/>
+      <text x="240" y="96" text-anchor="middle" font-family="Nunito,sans-serif" font-size="42" font-weight="800" fill="var(--op)">?</text>
+    </svg>
+    <h2>Gotowy na zagadki?</h2>
+    <p class="muted">Czeka na Ciebie 12 łamigłówek: liczby, figury i zagadki słowne. Nie ma limitu czasu – myśl spokojnie. Za każdą dobrą odpowiedź dostajesz gwiazdkę!</p>
+    <div class="rules"><div><b>12</b>zagadek</div><div><b>4</b>odpowiedzi do wyboru</div><div><b>0</b>pośpiechu</div></div>
+    <button class="btn" id="go">Zaczynamy!</button>
+  </div>
+</section>
+
+<style>
+.tag{display:inline-block;background:var(--sc);color:var(--osc);font-size:14px;font-weight:700;padding:4px 14px;border-radius:8px}
+.num{float:right;font-size:15px;color:var(--onv);font-weight:700}
+.q{font-size:clamp(20px,4vw,26px);font-weight:700;margin:14px 0 18px}
+.figw{background:var(--scn);border-radius:20px;padding:14px;margin-bottom:18px}
+.fig{display:block;margin:0 auto;width:100%;max-width:340px;height:auto;color:var(--on)}
+.cb{fill:var(--sl);stroke:var(--olv);stroke-width:1.5}
+.cq{fill:var(--pc);stroke:var(--p);stroke-width:2;stroke-dasharray:6 5}
+.qm{fill:var(--opc);font:800 38px Nunito,sans-serif}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opt{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;background:var(--sl);border:2px solid var(--olv);border-radius:20px;padding:12px 16px;min-height:76px;font-weight:700;font-size:20px;text-align:left;transition:background .15s,border-color .15s,transform .15s}
+.opt:hover:not(:disabled){border-color:var(--p);transform:translateY(-2px)}
+.opt:disabled{cursor:default}
+.opt .l{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:var(--scn);color:var(--p);font-size:17px}
+.opt svg.o{width:64px;height:64px;flex:none;color:var(--on)}
+.opt.good{background:var(--okc);border-color:var(--ok)}
+.opt.bad{background:var(--errc);border-color:var(--err)}
+.opt.good .l{background:var(--ok);color:var(--sl)}.opt.bad .l{background:var(--err);color:var(--sl)}
+.fb{display:none;margin-top:16px;border-radius:20px;padding:14px 18px;font-size:17px}
+.fb.on{display:block;animation:fade .25s both}
+.fb.good{background:var(--okc)}.fb.bad{background:var(--errc)}
+.fb b{font-size:20px;display:block;margin-bottom:2px}
+.nav{display:flex;justify-content:flex-end;margin-top:18px}
+@media(max-width:520px){.opts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="quiz" class="screen">
+  <div class="lp"><i id="prog"></i></div>
+  <div class="card">
+    <div id="qbox"></div>
+    <div class="fb" id="fb"></div>
+    <div class="nav"><button class="btn" id="next" hidden>Dalej</button></div>
+  </div>
+</section>
+
+<style>
+.res{text-align:center}
+.bigstars{display:flex;justify-content:center;gap:10px;margin:8px 0 14px}
+.bigstars svg{width:clamp(56px,16vw,84px);height:auto;color:var(--star)}
+.bigstars svg.off{color:var(--olv)}
+.bigstars svg{animation:pop .5s cubic-bezier(.2,1.6,.4,1) both}
+.bigstars svg:nth-child(2){animation-delay:.15s}.bigstars svg:nth-child(3){animation-delay:.3s}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.score{font-size:clamp(44px,12vw,64px);font-weight:800;color:var(--p);line-height:1}
+.note{font-size:14px;color:var(--onv);margin-top:18px}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.rev{display:none;margin-top:16px}.rev.on{display:block}
+.ri{background:var(--sl);border-radius:20px;padding:16px;margin-bottom:12px;border:1px solid var(--olv)}
+.ri h3{margin:0 0 6px;font-size:18px}
+.ri .y{color:var(--ok)}.ri .n{color:var(--err)}
+.ri p{margin:4px 0;font-size:16px}
+.ri .figw{max-width:340px;padding:10px}
+.ans{display:inline-flex;align-items:center;gap:6px;vertical-align:middle}.ans svg{width:40px;height:40px;color:var(--on)}
+</style>
+<section id="result" class="screen">
+  <div class="card res">
+    <div class="bigstars" id="bigstars"></div>
+    <div class="score" id="score">0/12</div>
+    <h2 id="msg" style="margin-top:10px"></h2>
+    <p class="muted" id="sub"></p>
+    <div class="actions">
+      <button class="btn out" id="showRev">Zobacz odpowiedzi</button>
+      <button class="btn" id="again">Zagraj jeszcze raz</button>
+    </div>
+    <p class="note">To zabawa z łamigłówkami, a nie test inteligencji – wynik zależy też od humoru, zmęczenia i tego, czy ktoś już znał podobne zagadki.</p>
+  </div>
+  <div class="rev" id="rev"></div>
+</section>
+
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id),L='ABCD';
+// ---------- SVG ----------
+const st='stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"';
+const pts=(n,cx,cy,r)=>Array.from({length:n},(_,i)=>{const a=(-90+360*i/n)*Math.PI/180;return (cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1)}).join(' ');
+const shape=(t,cx,cy,r)=>t==='circle'?`<circle cx="${cx}" cy="${cy}" r="${r}" ${st}/>`:t==='square'?`<rect x="${cx-r*.88}" y="${cy-r*.88}" width="${r*1.76}" height="${r*1.76}" ${st}/>`:t==='triangle'?`<polygon points="${pts(3,cx,cy+r*.18,r*1.12)}" ${st}/>`:t==='star'?`<polygon points="${Array.from({length:10},(_,i)=>{const a=(-90+36*i)*Math.PI/180,rr=i%2?r*.45:r;return (cx+rr*Math.cos(a)).toFixed(1)+','+(cy+rr*Math.sin(a)).toFixed(1)}).join(' ')}" ${st}/>`:`<polygon points="${pts(5,cx,cy,r)}" ${st}/>`;
+const svgw=(w,h,inner,cls='fig')=>`<svg class="${cls}" viewBox="0 0 ${w} ${h}" aria-hidden="true">${inner}</svg>`;
+const cell=(x,y,s,c)=>c===null?`<rect class="cq" x="${x+3}" y="${y+3}" width="${s-6}" height="${s-6}" rx="14"/><text class="qm" x="${x+s/2}" y="${y+s/2+13}" text-anchor="middle">?</text>`:`<rect class="cb" x="${x+3}" y="${y+3}" width="${s-6}" height="${s-6}" rx="14"/>${c(x+s/2,y+s/2)}`;
+const grid=cells=>svgw(270,270,cells.map((c,i)=>cell((i%3)*90,Math.floor(i/3)*90,90,c)).join(''));
+const row=cells=>svgw(cells.length*80,80,cells.map((c,i)=>cell(i*80,0,80,c)).join(''));
+const one=(t,r=22)=>(x,y)=>shape(t,x,y,r);
+const many=(t,k)=>(x,y)=>{const r=k===1?14:k===2?11:9,g=r*2+6;let o='';for(let i=0;i<k;i++)o+=shape(t,x+(i-(k-1)/2)*g,y,r);return o};
+const arrow=a=>(x,y)=>`<g transform="rotate(${a} ${x} ${y})"><line x1="${x}" y1="${y+22}" x2="${x}" y2="${y-22}" ${st}/><polyline points="${x-11},${y-10} ${x},${y-22} ${x+11},${y-10}" ${st}/></g>`;
+const single=f=>svgw(90,90,f(45,45),'o');
+const SH=['circle','square','triangle'];
+const build=fn=>{const a=[];for(let r=0;r<3;r++)for(let c=0;c<3;c++)a.push(r===2&&c===2?null:fn(r,c));return a};
+const F={
+ ab:()=>row([one('circle',20),one('star',22),one('circle',20),one('star',22),one('circle',20),null]),
+ rows:()=>grid(build(r=>one(SH[r]))),
+ size:()=>grid(build((r,c)=>one(SH[r],[11,18,26][c]))),
+ count:()=>grid(build((r,c)=>many(SH[r],c+1))),
+ arrow:()=>row([arrow(0),arrow(90),arrow(180),null])
+};
+const STAR='<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5L2.5 9.3l6.6-.8z"/></svg>';
+
+// ---------- 12 zagadek ----------
+const Q=[
+{t:'Liczby',q:'Jaka liczba będzie następna?  1, 3, 5, 7, ?',o:['8','9','10','11'],a:1,e:'Co krok dodajemy 2: 7 + 2 = 9.'},
+{t:'Figury',q:'Co pasuje w miejsce znaku zapytania?',f:'ab',o:[one('circle'),one('star'),one('square'),one('triangle')],v:1,a:1,e:'Figury się przeplatają: koło, gwiazdka, koło, gwiazdka… Teraz gwiazdka.'},
+{t:'Słowa',q:'Pies szczeka, a kot…',o:['ćwierka','muczy','miauczy','kwacze'],a:2,e:'Kot miauczy. Ćwierka ptak, muczy krowa, a kwacze kaczka.'},
+{t:'Co nie pasuje?',q:'Które słowo nie pasuje do reszty?',o:['jabłko','gruszka','marchewka','śliwka'],a:2,e:'Marchewka to warzywo, a reszta to owoce.'},
+{t:'Obrazek',q:'Co pasuje w puste pole?',f:'rows',o:[one('circle'),one('triangle'),one('square'),one('pent')],v:1,a:1,e:'W każdym rzędzie są takie same figury. W ostatnim rzędzie są trójkąty.'},
+{t:'Liczby',q:'Jaka liczba będzie następna?  10, 20, 30, 40, ?',o:['45','50','60','41'],a:1,e:'Co krok dodajemy 10: 40 + 10 = 50.'},
+{t:'Obrazek',q:'Co pasuje w puste pole?',f:'size',o:[one('triangle',11),one('square',26),one('triangle',18),one('triangle',26)],v:1,a:3,e:'W każdym rzędzie figury rosną: mała, średnia, duża. Brakuje dużego trójkąta.'},
+{t:'Zagadka',q:'Na drzewie siedziało 5 ptaków. 2 odleciały, a potem przyleciały 3. Ile ptaków jest teraz na drzewie?',o:['4','5','6','10'],a:2,e:'5 − 2 = 3, a potem 3 + 3 = 6 ptaków.'},
+{t:'Słowa',q:'Ryba pływa w wodzie, a ptak lata w…',o:['gnieździe','powietrzu','lesie','klatce'],a:1,e:'Ryba porusza się w wodzie, a ptak w powietrzu.'},
+{t:'Obrazek',q:'Co pasuje w puste pole?',f:'count',o:[many('triangle',2),many('circle',3),many('triangle',3),many('square',3)],v:1,a:2,e:'W każdym rzędzie figury są takie same, a w każdej kolumnie jest ich o jedną więcej: 1, 2, 3. Brakuje trzech trójkątów.'},
+{t:'Kto jest kim?',q:'Ala jest wyższa od Basi. Basia jest wyższa od Celiny. Kto jest najniższy?',o:['Ala','Basia','Celina','Nie da się powiedzieć'],a:2,e:'Ala jest wyższa od Basi, a Basia od Celiny, więc najniższa jest Celina.'},
+{t:'Obrazek',q:'Strzałka się obraca. Jak będzie wyglądać na końcu?',f:'arrow',o:[arrow(0),arrow(90),arrow(180),arrow(270)],v:1,a:3,e:'Strzałka obraca się o ćwierć obrotu jak wskazówki zegara: góra, prawo, dół… Teraz w lewo.'}
+];
+
+// ---------- Gra ----------
+let cur=0,ans=[],score=0,locked=false;
+const show=id=>{for(const s of document.querySelectorAll('.screen'))s.classList.toggle('on',s.id===id);$('pts').classList.toggle('on',id==='quiz');scrollTo({top:0,behavior:'smooth'})};
+const fig=q=>q.f?`<div class="figw">${F[q.f]()}</div>`:'';
+const setPts=()=>$('pts').innerHTML=STAR+score;
+function render(){
+  const q=Q[cur];locked=false;
+  $('prog').style.width=(cur/Q.length*100)+'%';
+  $('fb').className='fb';$('next').hidden=true;
+  $('qbox').innerHTML=`<span class="tag">${q.t}</span><span class="num">${cur+1} / ${Q.length}</span>
+   <p class="q">${q.q}</p>${fig(q)}
+   <div class="opts">${q.o.map((o,i)=>`<button class="opt" data-i="${i}"><span class="l">${L[i]}</span>${q.v?single(o):`<span>${o}</span>`}</button>`).join('')}</div>`;
+}
+function pick(i){
+  if(locked)return;locked=true;ans[cur]=i;const q=Q[cur],good=i===q.a;
+  if(good){score++;setPts()}
+  document.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add('good');else if(j===i)b.classList.add('bad')});
+  const praise=['Brawo!','Super!','Świetnie!','Tak jest!','Ekstra!'];
+  $('fb').className='fb on '+(good?'good':'bad');
+  $('fb').innerHTML=`<b>${good?praise[cur%praise.length]:'Prawie! Dobra odpowiedź to '+L[q.a]+'.'}</b>${q.e}`;
+  $('next').textContent=cur===Q.length-1?'Zobacz wynik':'Dalej';$('next').hidden=false;$('next').focus();
+}
+function next(){if(cur===Q.length-1)return finish();cur++;render()}
+function start(){cur=0;ans=[];score=0;setPts();$('rev').classList.remove('on');$('showRev').textContent='Zobacz odpowiedzi';render();show('quiz')}
+function finish(){
+  const n=score>=11?3:score>=8?2:score>=4?1:0;
+  $('bigstars').innerHTML=[0,1,2].map(i=>STAR.replace('<svg','<svg class="'+(i<n?'':'off')+'"')).join('');
+  $('score').textContent=score+'/'+Q.length;
+  const m=[['Dobry początek!','Łamigłówki to trening dla głowy. Spróbuj jeszcze raz – za drugim razem idzie lepiej!'],
+    ['Nieźle!','Sporo zagadek już rozgryzasz. Zajrzyj do odpowiedzi i zobacz, gdzie był haczyk.'],
+    ['Bardzo dobrze!','Świetnie radzisz sobie z liczbami i figurami. Jeszcze trochę i będzie komplet!'],
+    ['Mistrz zagadek!','Prawie wszystko dobrze! Masz naprawdę bystre oko.']][n];
+  $('msg').textContent=m[0];$('sub').textContent=m[1];
+  $('rev').innerHTML=Q.map((q,i)=>{const g=ans[i]===q.a,a1=k=>q.v?`<span class="ans">${L[k]} ${single(q.o[k])}</span>`:`<b>${L[k]}</b> – ${q.o[k]}`;
+    return `<div class="ri"><h3 class="${g?'y':'n'}">${i+1}. ${g?'Dobrze':'Źle'} – ${q.t}</h3><p>${q.q}</p>${fig(q)}<p class="muted">Twoja odpowiedź: ${a1(ans[i])}</p><p>Dobra odpowiedź: ${a1(q.a)}</p><p class="muted">${q.e}</p></div>`}).join('');
+  show('result');
+}
+$('go').addEventListener('click',start);$('again').addEventListener('click',start);$('next').addEventListener('click',next);
+$('qbox').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)pick(+b.dataset.i)});
+$('showRev').addEventListener('click',()=>{const on=$('rev').classList.toggle('on');$('showRev').textContent=on?'Ukryj odpowiedzi':'Zobacz odpowiedzi';if(on)$('rev').scrollIntoView({behavior:'smooth'})});
+
+// ---------- Motyw ----------
+const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
+const curT=()=>document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+const setT=(t,save)=>{document.documentElement.dataset.theme=t;if(save)try{localStorage.setItem('iq-theme',t)}catch(e){}$('themeBtn').innerHTML=t==='dark'?SUN:MOON;$('themeBtn').setAttribute('aria-label',t==='dark'?'Włącz jasny motyw':'Włącz ciemny motyw')};
+$('themeBtn').addEventListener('click',()=>setT(curT()==='dark'?'light':'dark',true));setT(curT(),false);
+addEventListener('pointerdown',e=>{const b=e.target.closest('.btn,.opt,.ib');if(!b||b.disabled)return;const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height),sp=document.createElement('span');sp.className='rip';sp.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;b.appendChild(sp);setTimeout(()=>sp.remove(),520)});
+}
+</script>
+</body>
+</html>
