@@ -403,7 +403,7 @@ function cellSVG(cell,size){
     g+='</g>';
     return g;
   }).join('');
-  return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 '+s+' '+s+'" xmlns="http://www.w3.org/2000/svg"><defs>'+defs+'</defs>'+bg+elements+'</svg>';
+  return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 '+s+' '+s+'" xmlns="http://www.w3.org/2000/svg"><defs>'+defs+'</defs>'+bg+elems+'</svg>';
 }
 function matrixSVG(prob,size){
   const cell=size, gap=6;
