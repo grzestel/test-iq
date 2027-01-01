@@ -11,6 +11,7 @@ Wszystkie działają **w 100% lokalnie** (HTML + CSS + JS, bez backendu, bez śl
 | 2 | **Test IQ 2** | 20 zadań o rosnącej trudności: ciągi, analogie, wnioskowanie, matryce Ravena. Timer 20 min. | [▶️ uruchom](https://grzestel.github.io/test-iq/test-iq-2/) |
 | 3 | **MaRs-IB & Sandia Matrices** | Losowe matryce 3×3 w dwóch stylach, wynik w modelu IRT (2PL), nick/wiek/płeć. | [▶️ uruchom](https://grzestel.github.io/test-iq/test-iq-3/) |
 | 4 | **Raven Standard** ⭐ | **Znormalizowany** test matryc 3×3 (wzorce Ravena/MaRs-IB). Wynik w **percentylach** (μ=100, σ=15), nie surowe punkty. | [▶️ uruchom](https://grzestel.github.io/test-iq/test-iq-4/) |
+| 5 | **Test Ravena (RPM)** ⭐ | **Prawdziwych 60 matryc** Progressive Matrices Ravena (openrpm-web, GPL). 5 serii, norma z manuala, percentyle + korekta wieku. | [▶️ uruchom](https://grzestel.github.io/test-iq/test-iq-5/) |
 | ★ | **Zagadki dla bystrzaków** | 12 łamigłówek dla dzieci: liczby, figury, zagadki słowne. Bez limitu czasu. | [▶️ uruchom](https://grzestel.github.io/test-iq/test-dla-dziecka/) |
 
 **Hub ze wszystkimi testami:** <https://grzestel.github.io/test-iq/>
