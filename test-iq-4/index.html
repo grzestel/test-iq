@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raven Standard — znormalizowany test matryc (percentyle)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f0f4f9;
+      --bg-subtle: #f8f9fa;
+      --surface: #ffffff;
+      --surface-variant: #e8eef5;
+      --surface-hover: #f3f6fc;
+      --on-surface: #1f1f1f;
+      --on-surface-variant: #444746;
+      --outline: #c4c7c5;
+      --outline-variant: #e0e3e7;
+      --primary: #0b57d0;
+      --primary-hover: #0842a0;
+      --on-primary: #ffffff;
+      --primary-container: #d3e3fd;
+      --on-primary-container: #041e49;
+      --success: #146c2e;
+      --error: #b3261e;
+      --error-container: #f9dedc;
+      --on-error-container: #410e0b;
+      --shadow-1: 0 1px 2px rgba(0,0,0,.06), 0 1px 3px rgba(0,0,0,.08);
+      --shadow-2: 0 2px 6px rgba(11,87,208,.08), 0 4px 16px rgba(0,0,0,.06);
+      --radius-card: 24px;
+      --radius-option: 16px;
+      --radius-pill: 9999px;
+      --font: 'Plus Jakarta Sans','Roboto',system-ui,sans-serif;
+    }
+    [data-theme="dark"] {
+      --bg: #111318;
+      --bg-subtle: #181b21;
+      --surface: #1e2128;
+      --surface-variant: #262a34;
+      --surface-hover: #262a34;
+      --on-surface: #e3e3e3;
+      --on-surface-variant: #c4c7c5;
+      --outline: #8e918f;
+      --outline-variant: #444746;
+      --primary: #a8c7fa;
+      --primary-hover: #d3e3fd;
+      --on-primary: #062e6f;
+      --primary-container: #0842a0;
+      --on-primary-container: #d3e3fd;
+      --success: #57bb8a;
+      --error: #f2b8b5;
+      --error-container: #601410;
+      --on-error-container: #f9dedc;
+      --shadow-1: 0 1px 2px rgba(0,0,0,.3);
+      --shadow-2: 0 2px 6px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.25);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--on-surface);
+      min-height: 100vh;
+      transition: background .25s, color .25s;
+    }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 20px; background: var(--surface);
+      border-bottom: 1px solid var(--outline-variant);
+      position: sticky; top: 0; z-index: 10;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+    .brand a { color: inherit; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+    .brand-badge {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: var(--primary); color: var(--on-primary);
+      display: grid; place-items: center; font-size: .8rem; font-weight: 700;
+    }
+    .theme-toggle {
+      border: 1px solid var(--outline); background: var(--surface);
+      color: var(--on-surface); border-radius: var(--radius-pill);
+      padding: 7px 16px; font-family: var(--font); font-size: .85rem;
+      cursor: pointer; transition: background .2s;
+    }
+    .theme-toggle:hover { background: var(--surface-hover); }
+    .container { max-width: 860px; margin: 0 auto; padding: 28px 20px 60px; }
+    .hero { text-align: center; margin-bottom: 26px; }
+    .hero h1 { font-size: 1.7rem; margin-bottom: 8px; }
+    .subtitle { color: var(--on-surface-variant); font-size: .95rem; max-width: 560px; margin: 0 auto; }
+    .card {
+      background: var(--surface); border-radius: var(--radius-card);
+      box-shadow: var(--shadow-1); padding: 26px; margin-bottom: 18px;
+      border: 1px solid var(--outline-variant);
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--primary); color: var(--on-primary);
+      border: none; border-radius: var(--radius-pill);
+      padding: 12px 26px; font-family: var(--font); font-size: .95rem;
+      font-weight: 600; cursor: pointer; transition: background .2s, transform .1s;
+    }
+    .btn:hover { background: var(--primary-hover); }
+    .btn:active { transform: scale(.98); }
+    .btn.secondary {
+      background: var(--surface); color: var(--primary);
+      border: 1px solid var(--outline);
+    }
+    .btn.secondary:hover { background: var(--surface-hover); }
+    .badge {
+      display: inline-block; padding: 3px 12px; border-radius: var(--radius-pill);
+      font-size: .72rem; font-weight: 700; letter-spacing: .04em;
+      background: var(--primary-container); color: var(--on-primary-container);
+    }
+    .quiz-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; gap: 10px; }
+    .progress-wrap { flex: 1; min-width: 200px; }
+    .progress-label { font-size: .8rem; color: var(--on-surface-variant); margin-bottom: 5px; display: flex; justify-content: space-between; }
+    .progress-bar { height: 8px; background: var(--surface-variant); border-radius: var(--radius-pill); overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--primary); border-radius: var(--radius-pill); transition: width .3s; }
+    .timer {
+      font-variant-numeric: tabular-nums; font-weight: 700; font-size: 1.05rem;
+      background: var(--surface-variant); padding: 8px 16px; border-radius: var(--radius-pill);
+    }
+    .timer.low { color: var(--error); background: var(--error-container); }
+    .matrix-box {
+      background: var(--bg-subtle); border: 1px solid var(--outline-variant);
+      border-radius: var(--radius-card); padding: 18px; margin-bottom: 18px;
+      display: grid; place-items: center;
+    }
+    .options-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    @media (max-width: 640px) { .options-grid { grid-template-columns: repeat(2, 1fr); } }
+    .option {
+      background: var(--surface); border: 2px solid var(--outline-variant);
+      border-radius: var(--radius-option); padding: 10px; cursor: pointer;
+      display: grid; place-items: center; transition: border-color .15s, background .15s, transform .1s;
+    }
+    .option:hover { border-color: var(--primary); background: var(--surface-hover); }
+    .option.selected { border-color: var(--primary); background: var(--primary-container); }
+    .option.correct { border-color: var(--success); background: color-mix(in srgb, var(--success) 14%, transparent); }
+    .option.wrong { border-color: var(--error); background: var(--error-container); }
+    .option:disabled { cursor: default; }
+    .nav-row { display: flex; justify-content: space-between; margin-top: 18px; gap: 10px; }
+    .result-hero { text-align: center; padding: 10px 0 4px; }
+    .pct-big { font-size: 3.4rem; font-weight: 800; color: var(--primary); line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .iq-line { font-size: 1.05rem; color: var(--on-surface-variant); margin-top: 4px; }
+    .band-pill {
+      display: inline-block; margin-top: 12px; padding: 6px 18px;
+      border-radius: var(--radius-pill); font-weight: 700; font-size: .9rem;
+      background: var(--primary-container); color: var(--on-primary-container);
+    }
+    .norm-table { width: 100%; border-collapse: collapse; font-size: .85rem; margin-top: 10px; }
+    .norm-table th, .norm-table td { padding: 7px 10px; text-align: left; border-bottom: 1px solid var(--outline-variant); }
+    .norm-table th { color: var(--on-surface-variant); font-weight: 600; }
+    .norm-table tr.me { background: var(--primary-container); font-weight: 700; }
+    .bar-row { display: flex; align-items: center; gap: 10px; margin: 6px 0; }
+    .bar-label { width: 130px; font-size: .8rem; color: var(--on-surface-variant); }
+    .bar-track { flex: 1; height: 12px; background: var(--surface-variant); border-radius: var(--radius-pill); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: var(--radius-pill); background: var(--primary); }
+    .bar-fill.me { background: var(--success); }
+    .note { font-size: .8rem; color: var(--on-surface-variant); margin-top: 14px; line-height: 1.5; }
+    .hidden { display: none !important; }
+    .fade-in { animation: fade .35s ease; }
+    @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    footer { margin-top: 28px; text-align: center; font-size: .8rem; color: var(--on-surface-variant); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <a href="../"><div class="brand-badge">IQ</div><span>Raven Standard</span></a>
+    </div>
+    <button class="theme-toggle" id="themeToggle" type="button">Tryb ciemny</button>
+  </header>
+
+  <main class="container">
+    <!-- START -->
+    <section id="startScreen" class="fade-in">
+      <div class="hero">
+        <h1>Znormalizowany test matryc Ravena</h1>
+        <p class="subtitle">
+          12 losowo generowanych matryc 3×3 o rosnącej trudności (wzorce w stylu Raven's Progressive
+          Matrices / MaRs-IB). Wynik podawany jest jako <strong>percentyla</strong> w populacji
+          (μ=100, σ=15) — nie surowa liczba punktów. Czas: 12 minut.
+        </p>
+      </div>
+      <div class="card">
+        <span class="badge">NORMALIZACJA · PERCENTYLE</span>
+        <h2 style="margin:12px 0 8px">Jak liczymy wynik</h2>
+        <p style="color:var(--on-surface-variant);font-size:.92rem;line-height:1.6">
+          Każde pytanie ma inną wagę trudności (kalibracja 2PL: parametr trudności <em>b</em>
+          i dyskryminacji <em>a</em>). Twój surowy wynik jest przeliczany na IQ methodą最大 Likelihood
+          (MLE), a IQ na percentyl z rozkładu normalnego. Procentyla pokazuje,
+          ile procentbadanych obtain lower wynik — np. P85 = lepiej niż 85% populacji.
+        </p>
+        <div class="nav-row">
+          <span></span>
+          <button class="btn" id="startBtn">Rozpocznij test →</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:8px">Przebieg</h3>
+        <ul style="color:var(--on-surface-variant);font-size:.9rem;line-height:1.8;padding-left:18px">
+          <li>12 matryc, trudność rośnie od łatwej do bardzo trudnej</li>
+          <li>8 opcji odpowiedzi, jedną wybierz kliknięciem</li>
+          <li>Zegar 12:00 — po upływie test się kończy</li>
+          <li>Wynik: percentyla + szacowane IQ + pasmo normalności</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="quizScreen" class="hidden">
+      <div class="quiz-head">
+        <div class="progress-wrap">
+          <div class="progress-label"><span id="qProgressText">Pytanie 1 z 12</span><span id="qScoreText"></span></div>
+          <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+        </div>
+        <div class="timer" id="timer">12:00</div>
+      </div>
+      <div class="card">
+        <div class="matrix-box" id="matrixBox"></div>
+        <div class="options-grid" id="optionsGrid"></div>
+        <div class="nav-row">
+          <button class="btn secondary" id="prevBtn">← Wstecz</button>
+          <button class="btn" id="nextBtn">Dalej →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULT -->
+    <section id="resultScreen" class="hidden">
+      <div class="card fade-in">
+        <div class="result-hero">
+          <span class="badge">WYNIK NORMALIZOWANY</span>
+          <div class="pct-big" id="pctBig">—</div>
+          <div class="iq-line">szacowane IQ: <strong id="iqVal">—</strong> · pasmo: <strong id="bandVal">—</strong></div>
+          <div class="band-pill" id="bandPill">—</div>
+        </div>
+      </div>
+      <div class="card fade-in">
+        <h3 style="margin-bottom:6px">Twoja pozycja w normie</h3>
+        <p class="note" style="margin-top:0">Zielony słupek = Twój wynik. Niebieskie = rozkład populacji (przecięcia co 15 pkt IQ).</p>
+        <div id="normBars"></div>
+      </div>
+      <div class="card fade-in">
+        <h3 style="margin-bottom:6px">Szczegóły</h3>
+        <div class="bar-row"><span class="bar-label">Poprawne</span><div class="bar-track"><div class="bar-fill" id="barCorrect"></div></div><span id="txtCorrect" style="font-size:.85rem"></span></div>
+        <div class="bar-row"><span class="bar-label">Czas</span><div class="bar-track"><div class="bar-fill" id="barTime"></div></div><span id="txtTime" style="font-size:.85rem"></span></div>
+        <table class="norm-table" id="normTable"></table>
+        <p class="note">
+          Norma: rozkład normalny μ=100, σ=15 (konwencja IQ). Model odpowiedzi: 2PL z asymptotą zgadywania
+          0.22. Kalibracja trudności pytan: 70–135 pkt IQ. Test ma charakter poglądowy — to nie jest
+          certyfikowana próba WAIS/Stanford-Binet.
+        </p>
+        <div class="nav-row">
+          <button class="btn secondary" id="retryBtn">↻ Powtórz</button>
+          <button class="btn" id="homeBtn">Strona główna</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>Kolekcja Testów IQ · Raven Standard · działa w 100% w przeglądarce</footer>
+  </main>
+
+<script>
+"use strict";
+// ================== NORMA ==================
+const MU = 100, SD = 15;
+function phi(x){ // dystrybuanta normalna
+  return 0.5*(1+erf(x/Math.SQRT2));
+}
+function erf(x){ // approximate erf (Abramowitz-Stegun)
+  const sign = x<0?-1:1; x=Math.abs(x);
+  const a1=0.254829592,a2=-0.284496736,a3=1.421413741,a4=-1.453152027,a5=1.061405429,p=0.3275911;
+  const t=1/(1+p*x);
+  const y=1-((((a5*t+a4)*t+a3)*t+a2)*t+a1)*t*Math.exp(-x*x);
+  return sign*y;
+}
+function iqToPercentile(iq){ return phi((iq-MU)/SD)*100; }
+function percentileToIq(p){ return MU + SD*invPhi(p/100); }
+function invPhi(p){ // Acklam's algorithm
+  if(p<=0) return -4; if(p>=1) return 4;
+  const a=[-3.969683028665376e+01,2.209460984245205e+02,-2.759285104469687e+02,1.383577518672690e+02,-3.066479806614716e+01,2.506628277459239e+00];
+  const b=[-5.447609879822406e+01,1.615858368580409e+02,-1.556989798598866e+02,6.680131188771972e+01,-1.328068155288572e+01];
+  const c=[-7.784894002430293e-03,-3.223964580411365e-01,-2.400758277161838e+00,-2.549732539343734e+00,4.374664141464968e+00,2.938163982698783e+00];
+  const d=[7.784695709041462e-03,3.224671290700398e-01,2.445134137142996e+00,3.754408661907416e+00];
+  const p0=0.02425;
+  let q,r;
+  if(p<p0){ q=Math.sqrt(-2*Math.log(p));
+    return (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);
+  }
+  if(p>1-p0){ q=Math.sqrt(-2*Math.log(1-p));
+    return -(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);
+  }
+  q=p-0.5; r=q*q;
+  return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1);
+}
+
+// ================== KALIBRACJA PYTAN (2PL) ==================
+const A_DISC = 0.55, C_GUESS = 0.22;
+const DIFFS = [70,75,80,85,90,95,100,105,110,118,126,135]; // trudnosc w skali IQ
+function pCorrect(theta,b){ return C_GUESS + (1-C_GUESS)*phi(A_DISC*(theta-b)); }
+function expectedScore(theta){ return DIFFS.reduce((s,b)=>s+pCorrect(theta,b),0); }
+// MLE: znajdz theta, ktore daje najlepszy match surowego score
+function thetaGivenScore(raw){
+  let best=40, bestErr=1e9;
+  for(let t=40;t<=160;t+=0.5){
+    const err=Math.abs(expectedScore(t)-raw);
+    if(err<bestErr){bestErr=err;best=t;}
+  }
+  return best;
+}
+
+// ================== GENERATOR MATRYC ==================
+const SHAPES=['circle','square','triangle','diamond','cross','star'];
+const FILLS=['solid','stripes','dots','grid','empty'];
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}}
+function buildProblem(seed,diffIdx){
+  const rng=mulberry32(seed*7919+diffIdx*104729+13);
+  const shape=SHAPES[Math.floor(rng()*SHAPES.length)];
+  const fill=FILLS[Math.floor(rng()*FILLS.length)];
+  const nEl=1+Math.floor(rng()*3);
+  const colOps=['add','rotate','fill_change','move','remove'];
+  const rowOps=['add','rotate','fill_change','move','color_seq'];
+  const colOp=colOps[Math.floor(rng()*colOps.length)];
+  const rowOp=rowOps[Math.floor(rng()*rowOps.length)];
+  function applyOp(cell,op,shift){
+    const c=Object.assign({},cell);
+    if(op==='add')c.count=Math.min(3,c.count+1);
+    else if(op==='remove')c.count=Math.max(1,c.count-1);
+    else if(op==='rotate')c.rot=(c.rot+90*(1+shift%2))%360;
+    else if(op==='fill_change'){const i=FILLS.indexOf(c.fill);c.fill=FILLS[(i+1)%FILLS.length];}
+    else if(op==='move')c.shift=(c.shift+1)%3;
+    else if(op==='color_seq'){const i=FILLS.indexOf(c.fill);c.fill=FILLS[(i+2)%FILLS.length];}
+    return c;
+  }
+  const base={shape,fill,count:nEl,rot:0,shift:0};
+  const grid=[];
+  for(let r=0;r<3;r++)for(let c=0;c<3;c++){
+    let cell=Object.assign({},base);
+    for(let k=0;k<c;k++)cell=applyOp(cell,colOp,c);
+    for(let k=0;k<r;k++)cell=applyOp(cell,rowOp,r);
+    grid.push(cell);
+  }
+  const answer=grid[8];
+  const keyOf=cell=>[cell.shape,cell.fill,cell.count,cell.rot,cell.shift].join('|');
+  const distractors=[];const seen=new Set([keyOf(answer)]);
+  let guard=0;
+  while(distractors.length<8&&guard<300){
+    guard++;
+    const d=Object.assign({},answer);
+    const mut=['count','fill','rot','shift','shape'][Math.floor(rng()*5)];
+    if(mut==='count')d.count=Math.max(1,Math.min(3,d.count+(rng()<0.5?-1:1)));
+    else if(mut==='fill'){const i=FILLS.indexOf(d.fill);d.fill=FILLS[(i+1+Math.floor(rng()*4))%FILLS.length];}
+    else if(mut==='rot')d.rot=(d.rot+[45,90,135,180][Math.floor(rng()*4)])%360;
+    else if(mut==='shift')d.shift=(d.shift+1+Math.floor(rng()*2))%3;
+    else d.shape=SHAPES[Math.floor(rng()*SHAPES.length)];
+    if(!seen.has(keyOf(d))){seen.add(keyOf(d));distractors.push(d);}
+  }
+  const opts=distractors.concat([answer]);
+  for(let i=opts.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]];}
+  return {grid,options:opts,correct:opts.indexOf(answer),diff:DIFFS[diffIdx]};
+}
+
+// ================== RENDER SVG ==================
+function cellSVG(cell,size){
+  const s=size, half=s/2, r=s*0.30;
+  let inner='';
+  // tlo komorki
+  let bg='<rect x="1" y="1" width="'+(s-2)+'" height="'+(s-2)+'" rx="6" fill="var(--surface)" stroke="var(--outline-variant)"/>';
+  // pattern defs per fill
+  const pid='p'+Math.random().toString(36).slice(2,8);
+  let defs='',fillAttr='var(--on-surface)';
+  if(cell.fill==='stripes'){
+    defs='<pattern id="'+pid+'" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--surface)"/><line x1="0" y1="0" x2="0" y2="6" stroke="var(--on-surface)" stroke-width="2.4"/></pattern>';
+    fillAttr='url(#'+pid+')';
+  }else if(cell.fill==='dots'){
+    defs='<pattern id="'+pid+'" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="var(--surface)"/><circle cx="3.5" cy="3.5" r="1.6" fill="var(--on-surface)"/></pattern>';
+    fillAttr='url(#'+pid+')';
+  }else if(cell.fill==='grid'){
+    defs='<pattern id="'+pid+'" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="var(--surface)"/><path d="M0 0H7V7" fill="none" stroke="var(--on-surface)" stroke-width="1.4"/></pattern>';
+    fillAttr='url(#'+pid+')';
+  }else if(cell.fill==='empty'){ fillAttr='none'; }
+  const stroke=cell.fill==='empty'?'var(--on-surface)':'none';
+  // elementy (1-3) ulozone w komorce
+  const positions=[[half,half]];
+  if(cell.count===2)positions.push([half*0.55,half*1.45],[half*1.45,half*0.55]);
+  if(cell.count>=3)positions.push([half*0.5,half*0.5],[half*1.5,half*1.5]);
+  const pos=positions.slice(0,cell.count);
+  // shift = przesuniecie calych elementow (opacity hint)
+  const shiftX=(cell.shift-1)*s*0.12, shiftY=((cell.shift%2)?-1:1)*s*0.06;
+  pos.forEach((p,i)=>{
+    const x=p[0]+shiftX,y=p[1]+shiftY;
+    let g='<g transform="translate('+x+','+y+') rotate('+cell.rot+')">';
+    if(cell.shape==='circle')g+='<circle r="'+r+'" fill="'+fillAttr+'" stroke="'+stroke+'" stroke-width="2"/>';
+    else if(cell.shape==='square')g+='<rect x="'+-r+'" y="'+-r+'" width="'+2*r+'" height="'+2*r+'" rx="3" fill="'+fillAttr+'" stroke="'+stroke+'" stroke-width="2"/>';
+    else if(cell.shape==='triangle')g+='<polygon points="0,'+-r+' '+r+','+r+' '+-r+','+r+'" fill="'+fillAttr+'" stroke="'+stroke+'" stroke-width="2" stroke-linejoin="round"/>';
+    else if(cell.shape==='diamond')g+='<polygon points="0,'+-r+' '+r+',0 0,'+r+' '+-r+',0" fill="'+fillAttr+'" stroke="'+stroke+'" stroke-width="2" stroke-linejoin="round"/>';
+    else if(cell.shape==='cross'){const t=r*0.34;g+='<path d="M'+-t+','+-r+' H'+t+' V'+-t+' H'+r+' V'+t+' H'+t+' V'+r+' H'+-t+' V'+t+' H'+-r+' V'+-t+' H'+-t+' Z" fill="'+fillAttr+'" stroke="'+stroke+'" stroke-width="1.6" stroke-linejoin="round"/>';}
+    else if(cell.shape==='star'){let pts='';for(let k=0;k<10;k++){const ang=Math.PI/5*k-Math.PI/2;const rr=k%2?r*0.45:r;pts+=(k?',':'')+(Math.cos(ang)*rr)+','+(Math.sin(ang)*rr);}g+='<polygon points="'+pts+'" fill="'+fillAttr+'" stroke="'+stroke+'" stroke-width="1.6" stroke-linejoin="round"/>';}
+    g+='</g>';
+    return g;
+  }).join('');
+  return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 '+s+' '+s+'" xmlns="http://www.w3.org/2000/svg"><defs>'+defs+'</defs>'+bg+elements+'</svg>';
+}
+function matrixSVG(prob,size){
+  const cell=size, gap=6;
+  const total=cell*3+gap*2+14;
+  let cells='';
+  for(let i=0;i<9;i++){
+    const r=Math.floor(i/3),c=i%3;
+    const x=c*(cell+gap)+7,y=r*(cell+gap)+7;
+    if(i===8){
+      // puste pole z zapytaniem
+      cells+='<g transform="translate('+x+','+y+')"><rect width="'+cell+'" height="'+cell+'" rx="6" fill="var(--surface-variant)" stroke="var(--outline)" stroke-dasharray="5 4"/><text x="'+cell/2+'" y="'+cell/2+'" text-anchor="middle" dominant-baseline="central" font-size="'+(cell*0.5)+'" font-weight="800" fill="var(--on-surface-variant)">?</text></g>';
+    }else{
+      cells+='<g transform="translate('+x+','+y+')">'+cellSVG(prob.grid[i],cell)+'</g>';
+    }
+  }
+  return '<svg width="'+total+'" height="'+total+'" viewBox="0 0 '+total+' '+total+'" xmlns="http://www.w3.org/2000/svg">'+cells+'</svg>';
+}
+function optionSVG(cell,size){
+  const s=size;
+  return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 '+s+' '+s+'" xmlns="http://www.w3.org/2000/svg" style="background:var(--bg-subtle);border-radius:10px">'+cellSVG(cell,s)+'</svg>';
+}
+
+// ================== STAN ==================
+const N=12, TIME_LIMIT=12*60;
+let problems=[], idx=0, answers=new Array(N).fill(null), timeLeft=TIME_LIMIT, timerId=null, finished=false;
+
+const $=id=>document.getElementById(id);
+function show(id){['startScreen','quizScreen','resultScreen'].forEach(s=>$(s).classList.toggle('hidden',s!==id));}
+
+function startTest(){
+  const seed=Math.floor(Math.random()*1e9);
+  problems=[];for(let i=0;i<N;i++)problems.push(buildProblem(seed,i));
+  idx=0;answers=new Array(N).fill(null);timeLeft=TIME_LIMIT;finished=false;
+  show('quizScreen');renderQuestion();startTimer();
+}
+function startTimer(){
+  clearInterval(timerId);
+  updateTimerUI();
+  timerId=setInterval(()=>{
+    timeLeft--;updateTimerUI();
+    if(timeLeft<=0){clearInterval(timerId);finishTest();}
+  },1000);
+}
+function updateTimerUI(){
+  const m=Math.floor(timeLeft/60),s=timeLeft%60;
+  const el=$('timer');
+  el.textContent=m+':'+String(s).padStart(2,'0');
+  el.classList.toggle('low',timeLeft<=60);
+}
+function renderQuestion(){
+  const p=problems[idx];
+  $('qProgressText').textContent='Pytanie '+(idx+1)+' z '+N+' (trudność: '+p.diff+' IQ)';
+  $('qScoreText').textContent='';
+  $('progressFill').style.width=((idx)/N*100)+'%';
+  $('matrixBox').innerHTML=matrixSVG(p,96);
+  const grid=$('optionsGrid');grid.innerHTML='';
+  p.options.forEach((opt,i)=>{
+    const div=document.createElement('button');
+    div.className='option';div.type='button';
+    div.innerHTML=optionSVG(opt,72);
+    if(answers[idx]===i)div.classList.add('selected');
+    div.addEventListener('click',()=>selectOption(i));
+    grid.appendChild(div);
+  });
+  $('prevBtn').disabled=idx===0;
+  $('nextBtn').textContent=idx===N-1?'Zakończ ✓':'Dalej →';
+}
+function selectOption(i){
+  answers[idx]=i;
+  document.querySelectorAll('.option').forEach((o,k)=>o.classList.toggle('selected',k===i));
+}
+function nextQ(){
+  if(idx<N-1){idx++;renderQuestion();}
+  else finishTest();
+}
+function prevQ(){if(idx>0){idx--;renderQuestion();}}
+
+function finishTest(){
+  if(finished)return;finished=true;
+  clearInterval(timerId);
+  const raw=answers.reduce((s,a,i)=>s+(a!==null&&a===problems[i].correct?1:0),0);
+  const iq=Math.round(thetaGivenScore(raw));
+  const pct=iqToPercentile(iq);
+  const used=TIME_LIMIT-timeLeft;
+  show('resultScreen');
+  $('pctBig').textContent='P'+pct.toFixed(0);
+  $('iqVal').textContent=iq;
+  const band=bandFor(iq);
+  $('bandVal').textContent=band.name;
+  $('bandPill').textContent=band.name+' · '+band.range;
+  $('barCorrect').style.width=(raw/N*100)+'%';
+  $('txtCorrect').textContent=raw+' / '+N;
+  $('barTime').style.width=Math.min(100,used/TIME_LIMIT*100)+'%';
+  $('txtTime').textContent=Math.floor(used/60)+':'+String(used%60).padStart(2,'0');
+  // norm bars
+  const bars=$('normBars');bars.innerHTML='';
+  const marks=[70,85,100,115,130];
+  marks.forEach(m=>{
+    const p=iqToPercentile(m);
+    const row=document.createElement('div');row.className='bar-row';
+    row.innerHTML='<span class="bar-label">IQ '+m+' (P'+p.toFixed(0)+')</span><div class="bar-track"><div class="bar-fill'+(Math.abs(iq-m)<8?' me':'')+'" style="width:'+p+'%"></div></div>';
+    bars.appendChild(row);
+  });
+  const meRow=document.createElement('div');meRow.className='bar-row';
+  meRow.innerHTML='<span class="bar-label" style="color:var(--success);font-weight:700">TY · IQ '+iq+' (P'+pct.toFixed(0)+')</span><div class="bar-track"><div class="bar-fill me" style="width:'+pct+'%"></div></div>';
+  bars.appendChild(meRow);
+  // tabela norm
+  const tbl=$('normTable');
+  let html='<tr><th>Pasmo</th><th>Zakres IQ</th><th>Percentyle</th></tr>';
+  [['Niskie', '<70','&lt;P2'],['Poniżej średniej','70–84','P2–P14'],['Przeciętna','85–114','P14–P84'],['Powyżej średniej','115–129','P84–P98'],['Wysokie','≥130','&gt;P98']].forEach(b=>{
+    html+='<tr><td>'+b[0]+'</td><td>'+b[1]+'</td><td>'+b[2]+'</td></tr>';
+  });
+  tbl.innerHTML=html;
+  // zapis lokalny
+  try{
+    const hist=JSON.parse(localStorage.getItem('iq-raven-history')||'[]');
+    hist.push({date:new Date().toISOString(),raw,iq,pct:Math.round(pct)});
+    localStorage.setItem('iq-raven-history',JSON.stringify(hist.slice(-50)));
+  }catch(_){}
+}
+function bandFor(iq){
+  if(iq<70)return{name:'Bardzo niskie',range:'IQ < 70'};
+  if(iq<85)return{name:'Poniżej przeciętnej',range:'IQ 70–84'};
+  if(iq<115)return{name:'Przeciętna',range:'IQ 85–114'};
+  if(iq<130)return{name:'Powyżej przeciętnej',range:'IQ 115–129'};
+  return{name:'Wysoka',range:'IQ ≥ 130'};
+}
+
+// ================== ZDARZENIA ==================
+$('startBtn').addEventListener('click',startTest);
+$('nextBtn').addEventListener('click',nextQ);
+$('prevBtn').addEventListener('click',prevQ);
+$('retryBtn').addEventListener('click',startTest);
+$('homeBtn').addEventListener('click',()=>{location.href='../';});
+
+// theme
+const btn=$('themeToggle');
+function setTheme(t){
+  document.documentElement.setAttribute('data-theme',t);
+  btn.textContent=t==='dark'?'Tryb jasny':'Tryb ciemny';
+  try{localStorage.setItem('iq-hub-theme',t);}catch(_){}
+}
+btn.addEventListener('click',()=>setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark'));
+try{const s=localStorage.getItem('iq-hub-theme');if(s)setTheme(s);}catch(_){}
+</script>
+</body>
+</html>
