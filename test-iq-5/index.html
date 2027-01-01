@@ -768,17 +768,6 @@ tbody td { background-color: #000000; color: var(--body-text); }
     }
 }
 
-.percentile-line {
-    margin-top: 6px;
-    font-size: 1rem;
-    color: var(--secondary-text);
-}
-.percentile-line strong {
-    color: var(--primary-text);
-    font-size: 1.3rem;
-    font-weight: 700;
-}
-
 </style>
 <!-- /build:css -->
     <link rel="icon" href="favicon/favicon.ico" sizes="any">
@@ -987,6 +976,16 @@ const TRANSLATIONS = {
         diag_mild: "Delikatna niepełnosprawność intelektualna",
         diag_moderate: "Umiarkowana niepełnosprawność intelektualna",
         diag_severe: "Silna niepełnosprawność intelektualna",
+        degree_1: "95%+ (I stopień): inteligencja szczególnie rozwinięta",
+        degree_2: "75% - 95% (II stopień): inteligencja wyjątkowa",
+        degree_3: "25% - 74% (III stopień): inteligencja przeciętna",
+        degree_4: "5% - 24% (IV stopień): inteligencja poniżej przeciętnej",
+        degree_5: "5% lub mniej (V stopień): upośledzenie intelektualne",
+        rec_120: "Wyjątkowy potencjał. Doskonale wychwytujesz wzory. Zanurz się w strategii, matematyce lub architekturze. Wymagające zadania cię satysfakcjonują.",
+        rec_110: "Umiejętności powyżej przeciętnej. Szybko przetwarzasz informacje. Spróbuj nauki języków, programowania lub szachów. Nadajesz się do ról analitycznych.",
+        rec_90: "Przeciętna inteligencja. Każdy skill przyswajasz dzięki praktyce. Regularne ćwiczenia, czytanie i łamigłówki podtrzymują sprawność umysłu. Solidna podstawa pod każdą karierę.",
+        rec_80: "Nieco poniżej przeciętnej. Koncepty abstrakcyjne mogą być trudne; praktyczne łatwiejsze. Ćwiczenia umysłowe (Sudoku) pomogą poprawić szybkość myślenia.",
+        footer_note: "Wyniki mają charakter poglądowy i nie zastępują diagnozy psychologicznej."
 
         percentile_label: "Percentyla w populacji",
         percentile_hint: "Pokazuje, ile procent badanych osiągnęło niższy lub równy wynik.",
@@ -1307,7 +1306,7 @@ function getAnswers() {
 
         determineLanguage() {
             let lang = readStorage('raven_lang');
-            if (!lang) lang = 'pl';
+            if (!lang) lang = (navigator.language || navigator.userLanguage || 'en').substring(0, 2);
             if (TRANSLATIONS[lang]) this.currentLang = lang;
             else this.currentLang = 'en';
             document.documentElement.lang = this.currentLang;
