@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test IQ — MaRs-IB & Sandia Matrices</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #f0f4f9;
+      --bg-subtle: #f8f9fa;
+      --surface: #ffffff;
+      --surface-variant: #e8eef5;
+      --surface-hover: #f3f6fc;
+      --on-surface: #1f1f1f;
+      --on-surface-variant: #444746;
+      --outline: #c4c7c5;
+      --outline-variant: #e0e3e7;
+
+      --primary: #0b57d0;
+      --primary-hover: #0842a0;
+      --on-primary: #ffffff;
+      --primary-container: #d3e3fd;
+      --on-primary-container: #041e49;
+
+      --success: #146c2e;
+      --error: #b3261e;
+      --error-container: #f9dedc;
+      --on-error-container: #410e0b;
+
+      --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.08);
+      --shadow-2: 0 2px 6px rgba(11, 87, 208, 0.08), 0 4px 16px rgba(0, 0, 0, 0.06);
+      --radius-card: 24px;
+      --radius-option: 16px;
+      --radius-pill: 9999px;
+      --font: 'Plus Jakarta Sans', 'Roboto', system-ui, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #111318;
+      --bg-subtle: #181b21;
+      --surface: #1e2128;
+      --surface-variant: #282c35;
+      --surface-hover: #252932;
+      --on-surface: #e3e3e3;
+      --on-surface-variant: #c4c7c5;
+      --outline: #5f6368;
+      --outline-variant: #343842;
+
+      --primary: #a8c7fa;
+      --primary-hover: #c2d9fc;
+      --on-primary: #062e6f;
+      --primary-container: #0842a0;
+      --on-primary-container: #d3e3fd;
+
+      --success: #6dd58c;
+      --error: #f2b8b5;
+      --error-container: #8c1d18;
+      --on-error-container: #f9dedc;
+
+      --shadow-1: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-2: 0 6px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font);
+      background: linear-gradient(160deg, var(--bg) 0%, var(--bg-subtle) 100%);
+      color: var(--on-surface);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 16px 48px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .topbar {
+      width: 100%;
+      max-width: 820px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface);
+      color: var(--on-surface);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: var(--shadow-1);
+    }
+
+    .theme-toggle:hover { background: var(--surface-hover); }
+
+    .container { width: 100%; max-width: 820px; }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-2);
+      border: 1px solid var(--outline-variant);
+      overflow: hidden;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--surface-variant);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.3s ease;
+    }
+
+    .card-body { padding: 30px; }
+    @media (max-width: 600px) { .card-body { padding: 20px 16px; } }
+
+    .screen { display: none; animation: fadeIn 0.28s ease; }
+    .screen.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 { font-size: clamp(1.55rem, 3vw, 2.05rem); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; }
+    h2 { font-size: clamp(1.15rem, 2.2vw, 1.35rem); font-weight: 600; margin-bottom: 14px; }
+    .subtitle { color: var(--on-surface-variant); line-height: 1.55; margin-bottom: 22px; font-size: 0.96rem; }
+
+    /* Mode Selector */
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    @media (max-width: 580px) { .mode-grid { grid-template-columns: 1fr; } }
+
+    .mode-card {
+      border: 2px solid var(--outline-variant);
+      border-radius: 18px;
+      padding: 16px;
+      background: var(--bg-subtle);
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      text-align: left;
+      font-family: inherit;
+      color: var(--on-surface);
+    }
+
+    .mode-card:hover { background: var(--surface-hover); border-color: var(--outline); }
+    .mode-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .mode-title { font-weight: 700; font-size: 1rem; margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center; }
+    .mode-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      color: var(--primary);
+    }
+    .mode-desc { font-size: 0.84rem; opacity: 0.9; line-height: 1.45; }
+
+    /* Form */
+    .form-box {
+      background: var(--bg);
+      border: 1px solid var(--outline-variant);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 22px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-bottom: 6px;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--outline);
+      background: var(--surface);
+      color: var(--on-surface);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    .field input:disabled, .field select:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .anon-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+    }
+    .anon-row input { width: 16px; height: 16px; accent-color: var(--primary); }
+
+    .note-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--outline-variant);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.83rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+      margin-bottom: 22px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: var(--radius-pill);
+      border: none;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s, transform 0.12s, opacity 0.18s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: var(--on-primary); }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-tonal { background: var(--primary-container); color: var(--on-primary-container); }
+    .btn-outlined { background: transparent; color: var(--primary); border: 1px solid var(--outline); }
+    .btn-outlined:hover:not(:disabled) { background: var(--surface-hover); }
+
+    /* Quiz */
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .badge {
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .meta-pill {
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--bg);
+      border: 1px solid var(--outline-variant);
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .meta-pill.warning { background: var(--error-container); color: var(--on-error-container); border-color: transparent; }
+
+    .matrix-stage {
+      background: var(--bg);
+      border: 1px solid var(--outline-variant);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .matrix-stage > svg {
+      width: 100%;
+      max-width: 286px;
+      height: auto;
+      display: block;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 560px) { .options-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .option-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 8px;
+      border-radius: var(--radius-option);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface);
+      cursor: pointer;
+      transition: border-color 0.16s, background 0.16s;
+    }
+
+    .option-card:hover { background: var(--surface-hover); border-color: var(--outline); }
+    .option-card.selected { border-color: var(--primary); background: var(--primary-container); }
+    .option-card > svg { width: 76px; height: 76px; display: block; }
+
+    .opt-letter {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--bg);
+      color: var(--on-surface-variant);
+    }
+    .option-card.selected .opt-letter { background: var(--primary); color: var(--on-primary); }
+
+    .quiz-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Results */
+    .result-hero {
+      text-align: center;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--outline-variant);
+      margin-bottom: 20px;
+    }
+    .iq-value { font-size: clamp(2.8rem, 6vw, 4rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1.05; }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+    }
+    @media (max-width: 600px) { .stats-row { grid-template-columns: repeat(2, 1fr); } }
+
+    .stat-box {
+      background: var(--bg);
+      border: 1px solid var(--outline-variant);
+      border-radius: 14px;
+      padding: 12px 10px;
+    }
+    .stat-val { font-size: 1.15rem; font-weight: 700; }
+    .stat-lbl { font-size: 0.78rem; color: var(--on-surface-variant); margin-top: 2px; }
+
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .history-section {
+      display: none;
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--outline-variant);
+    }
+    .history-section.has-items { display: block; }
+    .history-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .history-header h3 { font-size: 0.95rem; font-weight: 600; }
+    .history-clear {
+      background: none; border: none; color: var(--error);
+      font-family: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    }
+    .history-list { display: grid; gap: 8px; }
+    .history-item {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+      background: var(--bg); border: 1px solid var(--outline-variant); border-radius: 12px;
+      padding: 10px 14px; font-size: 0.84rem;
+    }
+    .history-iq { font-weight: 700; color: var(--primary); }
+    .history-meta { color: var(--on-surface-variant); font-size: 0.8rem; }
+
+    .footer { text-align: center; font-size: 0.76rem; color: var(--on-surface-variant); margin-top: 16px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">IQ</div>
+      <span>Matryce: MaRs-IB &amp; Sandia</span>
+    </div>
+    <button class="theme-toggle" id="themeToggle" type="button">Tryb ciemny</button>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="card-body">
+
+        <!-- START -->
+        <section id="startScreen" class="screen active">
+          <h1>Wybierz zestaw matryc</h1>
+          <p class="subtitle">
+            Każde uruchomienie generuje <strong>12 losowych matryc 3×3</strong> o rosnącej trudności.
+            Wynik liczony jest przy użyciu uproszczonego modelu <strong>IRT (2PL)</strong> i zapisywany lokalnie w przeglądarce.
+          </p>
+
+          <div class="mode-grid">
+            <button type="button" class="mode-card selected" data-mode="mars">
+              <div class="mode-title">
+                <span>Styl MaRs-IB</span>
+                <span class="mode-tag">IRT 2PL</span>
+              </div>
+              <div class="mode-desc">
+                Kolorowe figury geometryczne zmieniające kształt, rozmiar, orientację oraz wypełnienie według abstrakcyjnych reguł (inspirowane Cambridge/UCL MaRs-IB).
+              </div>
+            </button>
+
+            <button type="button" class="mode-card" data-mode="sandia">
+              <div class="mode-title">
+                <span>Styl Sandia Matrices</span>
+                <span class="mode-tag">Klasyczny</span>
+              </div>
+              <div class="mode-desc">
+                Czyste, kontrastowe matryce oparte na liczbie elementów, rotacji, wielkości i permutacji kształtów (inspirowane Sandia National Laboratories).
+              </div>
+            </button>
+          </div>
+
+          <div class="form-box">
+            <div class="form-row">
+              <div class="field">
+                <label for="nickInput">Nick (opcjonalnie)</label>
+                <input id="nickInput" type="text" placeholder="np. Janek" maxlength="24" />
+              </div>
+              <div class="field">
+                <label for="ageInput">Wiek (opcjonalnie)</label>
+                <input id="ageInput" type="number" min="5" max="110" placeholder="np. 25" />
+              </div>
+              <div class="field">
+                <label for="genderSelect">Płeć (opcjonalnie)</label>
+                <select id="genderSelect">
+                  <option value="">Nie podaję</option>
+                  <option value="Kobieta">Kobieta</option>
+                  <option value="Mężczyzna">Mężczyzna</option>
+                  <option value="Inna">Inna</option>
+                </select>
+              </div>
+            </div>
+            <label class="anon-row">
+              <input type="checkbox" id="anonCheck" />
+              <span>Zostaw pełną anonimowość (ukryj nick, wiek i płeć)</span>
+            </label>
+          </div>
+
+          <div class="note-box">
+            <strong>Zastrzeżenie:</strong> Zadania są generowane proceduralnie w przeglądarce i jedynie <em>inspirowane</em> regułami otwartych projektów naukowych MaRs-IB oraz Sandia Matrices. Nie są oryginalnymi, zastrzeżonymi testami (Raven/WAIS). Wynik ma charakter wyłącznie poglądowy i rozrywkowy.
+          </div>
+
+          <button class="btn btn-primary" id="startBtn" type="button">Rozpocznij losowy test (12 pytań)</button>
+        </section>
+
+        <!-- QUIZ -->
+        <section id="quizScreen" class="screen">
+          <div class="quiz-meta">
+            <span class="badge" id="modeBadge">Styl MaRs-IB</span>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="meta-pill" id="qCounter">Pytanie 1 / 12</span>
+              <span class="meta-pill" id="timerPill">12:00</span>
+            </div>
+          </div>
+
+          <h2>Który element logicznie uzupełnia puste pole matrycy?</h2>
+          <div class="matrix-stage" id="matrixStage"></div>
+          <div class="options-grid" id="optionsGrid"></div>
+
+          <div class="quiz-actions">
+            <span id="ruleHint" style="font-size:0.82rem;color:var(--on-surface-variant);">Wybierz odpowiedź A–D</span>
+            <button class="btn btn-primary" id="nextBtn" type="button" disabled>Następne pytanie</button>
+          </div>
+        </section>
+
+        <!-- RESULT -->
+        <section id="resultScreen" class="screen">
+          <div class="result-hero">
+            <div style="font-size:0.82rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--primary);margin-bottom:6px;">
+              Orientacyjny wynik IRT
+            </div>
+            <div class="iq-value" id="iqValue">100</div>
+            <div id="profileLine" style="margin-top:8px;font-size:0.9rem;color:var(--on-surface-variant);"></div>
+
+            <div class="stats-row">
+              <div class="stat-box"><div class="stat-val" id="resMode">—</div><div class="stat-lbl">Zestaw</div></div>
+              <div class="stat-box"><div class="stat-val" id="resCorrect">0/12</div><div class="stat-lbl">Poprawne</div></div>
+              <div class="stat-box"><div class="stat-val" id="resTheta">0.00</div><div class="stat-lbl">Theta (IRT)</div></div>
+              <div class="stat-box"><div class="stat-val" id="resTime">00:00</div><div class="stat-lbl">Czas</div></div>
+            </div>
+          </div>
+
+          <div class="result-actions">
+            <button class="btn btn-tonal" id="saveBtn" type="button">Zapisz wynik</button>
+            <button class="btn btn-outlined" id="downloadBtn" type="button">Pobierz raport (.txt)</button>
+            <button class="btn btn-primary" id="restartBtn" type="button">Nowy losowy test</button>
+          </div>
+
+          <div class="history-section" id="historySection">
+            <div class="history-header">
+              <h3>Zapisane wyniki</h3>
+              <button class="history-clear" id="clearHistoryBtn" type="button">Wyczyść historię</button>
+            </div>
+            <div class="history-list" id="historyList"></div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <p class="footer">
+      Wszystkie dane (nick, wiek, płeć i wyniki) zapisywane są wyłącznie lokalnie w Twojej przeglądarce (localStorage).
+    </p>
+  </main>
+
+  <script>
+    // ---------- Motyw jasny / ciemny ----------
+    const themeToggle = document.getElementById('themeToggle');
+    function setTheme(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      themeToggle.textContent = t === 'dark' ? 'Tryb jasny' : 'Tryb ciemny';
+      try { localStorage.setItem('iq3-theme', t); } catch (_) {}
+    }
+    themeToggle.addEventListener('click', () => {
+      setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+    try { const s = localStorage.getItem('iq3-theme'); if (s === 'dark' || s === 'light') setTheme(s); } catch (_) {}
+
+    // ---------- Narzędzia ----------
+    const randInt = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+    const pick = (arr) => arr[randInt(0, arr.length - 1)];
+    const shuffle = (arr) => {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = randInt(0, i);
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    };
+
+    // ---------- Rysowanie pojedynczej komórki SVG (80x80) ----------
+    const MARS_COLORS = ['#1a73e8', '#e37400', '#188038', '#9334e6', '#d93025'];
+    const SANDIA_COLOR = 'var(--on-surface)';
+    const SHAPES = ['circle', 'square', 'triangle', 'diamond', 'pentagon'];
+
+    function drawOneShape(shape, x, y, r, color, fillMode, rot) {
+      const fill = fillMode === 'solid' ? color : (fillMode === 'soft' ? color + '44' : 'none');
+      const strokeW = fillMode === 'outline' ? 3 : 2.2;
+      let geom = '';
+      if (shape === 'circle') {
+        geom = `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${color}" stroke-width="${strokeW}"/>`;
+      } else if (shape === 'square') {
+        geom = `<rect x="${x - r}" y="${y - r}" width="${r * 2}" height="${r * 2}" rx="2.5" fill="${fill}" stroke="${color}" stroke-width="${strokeW}"/>`;
+      } else if (shape === 'triangle') {
+        geom = `<polygon points="${x},${y - r} ${x - r},${y + r * 0.85} ${x + r},${y + r * 0.85}" fill="${fill}" stroke="${color}" stroke-width="${strokeW}" stroke-linejoin="round"/>`;
+      } else if (shape === 'diamond') {
+        geom = `<polygon points="${x},${y - r} ${x + r},${y} ${x},${y + r} ${x - r},${y}" fill="${fill}" stroke="${color}" stroke-width="${strokeW}" stroke-linejoin="round"/>`;
+      } else {
+        // pentagon / arrow-like
+        const pts = [];
+        for (let k = 0; k < 5; k++) {
+          const ang = (Math.PI * 2 * k) / 5 - Math.PI / 2;
+          pts.push(`${(x + Math.cos(ang) * r).toFixed(1)},${(y + Math.sin(ang) * r).toFixed(1)}`);
+        }
+        geom = `<polygon points="${pts.join(' ')}" fill="${fill}" stroke="${color}" stroke-width="${strokeW}" stroke-linejoin="round"/>`;
+      }
+      return `<g transform="rotate(${rot} ${x} ${y})">${geom}</g>`;
+    }
+
+    function renderCellInner(cfg) {
+      const { shape, count, size, color, fillMode, rot } = cfg;
+      const positions = {
+        1: [[40, 40]],
+        2: [[26, 40], [54, 40]],
+        3: [[24, 52], [40, 26], [56, 52]],
+        4: [[26, 26], [54, 26], [26, 54], [54, 54]]
+      };
+      const pts = positions[count] || positions[1];
+      const r = count === 1 ? size : Math.min(size, count === 2 ? 12 : 10);
+      return pts.map(([x, y]) => drawOneShape(shape, x, y, r, color, fillMode, rot)).join('');
+    }
+
+    function cellSVGBox(inner, missing = false) {
+      if (missing) {
+        return `<rect x="3" y="3" width="74" height="74" rx="12" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2.5" stroke-dasharray="6 4"/>
+                <text x="40" y="49" text-anchor="middle" font-size="28" font-weight="700" fill="var(--on-primary-container)">?</text>`;
+      }
+      return `<rect x="3" y="3" width="74" height="74" rx="12" fill="var(--surface)" stroke="var(--outline-variant)" stroke-width="2"/>${inner}`;
+    }
+
+    function buildMatrixSVG(cells) {
+      let body = '';
+      for (let i = 0; i < 9; i++) {
+        const col = i % 3;
+        const row = Math.floor(i / 3);
+        body += `<g transform="translate(${col * 86},${row * 86})">${i === 8 ? cellSVGBox('', true) : cellSVGBox(renderCellInner(cells[i]))}</g>`;
+      }
+      return `<svg viewBox="0 0 252 252" aria-label="Matryca 3x3">${body}</svg>`;
+    }
+
+    function buildOptionSVG(cfg) {
+      return `<svg viewBox="0 0 80 80" aria-hidden="true">${cellSVGBox(renderCellInner(cfg))}</svg>`;
+    }
+
+    function cfgKey(c) {
+      return `${c.shape}|${c.count}|${c.size}|${c.color}|${c.fillMode}|${c.rot}`;
+    }
+
+    // ---------- Proceduralny generator matryc ----------
+    function generateQuestion(mode, diffLevel) {
+      // diffLevel: 0..11 (rosnąca trudność)
+      const isMars = mode === 'mars';
+      const fillModes = ['outline', 'soft', 'solid'];
+      const sizes = [11, 17, 23];
+      const baseShapes = shuffle(SHAPES).slice(0, 3);
+      const baseColors = isMars ? shuffle(MARS_COLORS).slice(0, 3) : [SANDIA_COLOR, SANDIA_COLOR, SANDIA_COLOR];
+      const rotStep = pick([45, 90]);
+      const baseRot = pick([0, 45, 90]);
+
+      const shapeRule = pick(['row', 'col', 'latin']);
+      const useCount = diffLevel >= 2 && (mode === 'sandia' || Math.random() < 0.5);
+      const useSize = !useCount && (diffLevel <= 5 || Math.random() < 0.5);
+      const useFill = isMars || diffLevel >= 4;
+      const useRot = diffLevel >= 3;
+      const useColor = isMars && diffLevel >= 1;
+
+      const countStart = pick([1, 2]);
+      const cells = [];
+
+      for (let r = 0; r < 3; r++) {
+        for (let c = 0; c < 3; c++) {
+          const shapeIdx = shapeRule === 'row' ? r : (shapeRule === 'col' ? c : (r + c) % 3);
+          const count = useCount ? Math.min(4, countStart + ((c + (diffLevel >= 7 ? r : 0)) % 3)) : 1;
+          const size = useSize ? sizes[(c + (diffLevel >= 8 ? r : 0)) % 3] : (count > 1 ? 10 : 20);
+          const fillMode = useFill ? fillModes[(c + r) % 3] : 'solid';
+          const rot = useRot ? (baseRot + c * rotStep + (diffLevel >= 6 ? r * rotStep : 0)) % 360 : 0;
+          const color = useColor ? baseColors[(r + c) % 3] : baseColors[0];
+          cells.push({ shape: baseShapes[shapeIdx], count, size, color, fillMode, rot });
+        }
+      }
+
+      const answer = cells[8];
+      const distractors = [];
+      const seen = new Set([cfgKey(answer)]);
+
+      const candidates = [
+        { ...answer, shape: baseShapes[(SHAPES.indexOf(answer.shape) + 1) % 3] },
+        { ...answer, shape: baseShapes[(SHAPES.indexOf(answer.shape) + 2) % 3] },
+        { ...answer, count: (answer.count % 4) + 1 },
+        { ...answer, size: answer.size === 23 ? 11 : 23 },
+        { ...answer, fillMode: fillModes[(fillModes.indexOf(answer.fillMode) + 1) % 3] },
+        { ...answer, rot: (answer.rot + 90) % 360 },
+        { ...answer, rot: (answer.rot + 180) % 360 },
+        { ...answer, color: baseColors[(baseColors.indexOf(answer.color) + 1) % baseColors.length] }
+      ];
+
+      for (const cand of shuffle(candidates)) {
+        if (distractors.length >= 3) break;
+        const k = cfgKey(cand);
+        if (!seen.has(k)) {
+          seen.add(k);
+          distractors.push(cand);
+        }
+      }
+      while (distractors.length < 3) {
+        distractors.push({ ...answer, rot: (answer.rot + 45 * (distractors.length + 1)) % 360 });
+      }
+
+      const options = shuffle([answer, ...distractors]);
+      const correctIdx = options.findIndex((o) => cfgKey(o) === cfgKey(answer));
+
+      // Parametry IRT (poglądowe, rosnąca trudność b od -1.6 do +1.8)
+      const b = -1.6 + (diffLevel / 11) * 3.4;
+      const a = 0.9 + (diffLevel % 4) * 0.25;
+
+      return { cells, options, correctIdx, a, b };
+    }
+
+    // Estymacja theta w modelu 2PL IRT (grid search)
+    function estimateTheta(items, responses) {
+      let bestTheta = 0;
+      let bestLL = -Infinity;
+      for (let t = -3.0; t <= 3.0; t += 0.05) {
+        let ll = -0.5 * t * t; // słaby prior normalny N(0,1)
+        for (let i = 0; i < items.length; i++) {
+          const p = 1 / (1 + Math.exp(-items[i].a * (t - items[i].b)));
+          const clipped = Math.min(0.999, Math.max(0.001, p));
+          ll += responses[i] ? Math.log(clipped) : Math.log(1 - clipped);
+        }
+        if (ll > bestLL) {
+          bestLL = ll;
+          bestTheta = t;
+        }
+      }
+      return bestTheta;
+    }
+
+    // ---------- Stan ----------
+    const TOTAL_Q = 12;
+    const TOTAL_TIME = 12 * 60;
+    const LETTERS = ['A', 'B', 'C', 'D'];
+    const HISTORY_KEY = 'iq3-history-v1';
+
+    let selectedMode = 'mars';
+    let quizItems = [];
+    let currentIdx = 0;
+    let selectedOpt = null;
+    let responses = [];
+    let timerId = null;
+    let remSec = TOTAL_TIME;
+    let startMs = 0;
+    let lastResult = null;
+
+    // ---------- DOM ----------
+    const startScreen = document.getElementById('startScreen');
+    const quizScreen = document.getElementById('quizScreen');
+    const resultScreen = document.getElementById('resultScreen');
+    const progressFill = document.getElementById('progressFill');
+    const nickInput = document.getElementById('nickInput');
+    const ageInput = document.getElementById('ageInput');
+    const genderSelect = document.getElementById('genderSelect');
+    const anonCheck = document.getElementById('anonCheck');
+
+    function showScreen(el) {
+      [startScreen, quizScreen, resultScreen].forEach((s) => s.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    document.querySelectorAll('.mode-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        selectedMode = card.dataset.mode;
+        document.querySelectorAll('.mode-card').forEach((c) => c.classList.toggle('selected', c === card));
+      });
+    });
+
+    anonCheck.addEventListener('change', () => {
+      const dis = anonCheck.checked;
+      [nickInput, ageInput, genderSelect].forEach((el) => { el.disabled = dis; });
+    });
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    }
+
+    function startTest() {
+      quizItems = Array.from({ length: TOTAL_Q }, (_, i) => generateQuestion(selectedMode, i));
+      currentIdx = 0;
+      responses = new Array(TOTAL_Q).fill(false);
+      startMs = Date.now();
+      remSec = TOTAL_TIME;
+
+      document.getElementById('modeBadge').textContent = selectedMode === 'mars' ? 'Styl MaRs-IB' : 'Styl Sandia Matrices';
+      document.getElementById('timerPill').classList.remove('warning');
+      document.getElementById('timerPill').textContent = formatTime(remSec);
+
+      clearInterval(timerId);
+      timerId = setInterval(() => {
+        remSec--;
+        const tp = document.getElementById('timerPill');
+        tp.textContent = formatTime(remSec);
+        if (remSec <= 90) tp.classList.add('warning');
+        if (remSec <= 0) finishTest();
+      }, 1000);
+
+      showScreen(quizScreen);
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const item = quizItems[currentIdx];
+      selectedOpt = null;
+      document.getElementById('qCounter').textContent = `Pytanie ${currentIdx + 1} / ${TOTAL_Q}`;
+      progressFill.style.width = `${((currentIdx + 1) / TOTAL_Q) * 100}%`;
+      document.getElementById('matrixStage').innerHTML = buildMatrixSVG(item.cells);
+
+      const grid = document.getElementById('optionsGrid');
+      grid.innerHTML = '';
+      item.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-card';
+        btn.innerHTML = `${buildOptionSVG(opt)}<span class="opt-letter">${LETTERS[idx]}</span>`;
+        btn.addEventListener('click', () => {
+          selectedOpt = idx;
+          responses[currentIdx] = idx === item.correctIdx;
+          grid.querySelectorAll('.option-card').forEach((c, i) => c.classList.toggle('selected', i === idx));
+          document.getElementById('nextBtn').disabled = false;
+        });
+        grid.appendChild(btn);
+      });
+
+      const nb = document.getElementById('nextBtn');
+      nb.disabled = true;
+      nb.textContent = currentIdx === TOTAL_Q - 1 ? 'Zakończ test' : 'Następne pytanie';
+    }
+
+    document.getElementById('startBtn').addEventListener('click', startTest);
+    document.getElementById('restartBtn').addEventListener('click', () => showScreen(startScreen));
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      if (selectedOpt === null) return;
+      if (currentIdx < TOTAL_Q - 1) {
+        currentIdx++;
+        renderQuestion();
+      } else {
+        finishTest();
+      }
+    });
+
+    function finishTest() {
+      clearInterval(timerId);
+      const elapsed = Math.min(TOTAL_TIME, Math.max(1, Math.round((Date.now() - startMs) / 1000)));
+      const correct = responses.filter(Boolean).length;
+      const theta = estimateTheta(quizItems, responses);
+      const iq = Math.round(Math.min(145, Math.max(60, 100 + theta * 15)));
+
+      const isAnon = anonCheck.checked;
+      const nick = isAnon ? 'Anonim' : (nickInput.value.trim() || 'Anonim');
+      const age = isAnon ? '' : ageInput.value.trim();
+      const gender = isAnon ? '' : genderSelect.value;
+      const modeName = selectedMode === 'mars' ? 'MaRs-IB' : 'Sandia';
+
+      const details = [nick];
+      if (age) details.push(`${age} lat`);
+      if (gender) details.push(gender);
+
+      document.getElementById('iqValue').textContent = iq;
+      document.getElementById('profileLine').textContent = details.join(' · ');
+      document.getElementById('resMode').textContent = modeName;
+      document.getElementById('resCorrect').textContent = `${correct} / ${TOTAL_Q}`;
+      document.getElementById('resTheta').textContent = theta.toFixed(2);
+      document.getElementById('resTime').textContent = formatTime(elapsed);
+
+      lastResult = {
+        iq,
+        theta: theta.toFixed(2),
+        mode: modeName,
+        correct,
+        total: TOTAL_Q,
+        time: formatTime(elapsed),
+        profile: details.join(', '),
+        date: new Date().toLocaleString('pl-PL', {
+          day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'
+        })
+      };
+
+      const sb = document.getElementById('saveBtn');
+      sb.disabled = false;
+      sb.textContent = 'Zapisz wynik';
+      progressFill.style.width = '100%';
+      renderHistory();
+      showScreen(resultScreen);
+    }
+
+    // ---------- Historia ----------
+    function loadHistory() {
+      try { const r = localStorage.getItem(HISTORY_KEY); return r ? JSON.parse(r) : []; } catch (_) { return []; }
+    }
+    function renderHistory() {
+      const items = loadHistory();
+      const sec = document.getElementById('historySection');
+      const list = document.getElementById('historyList');
+      if (!items.length) {
+        sec.classList.remove('has-items');
+        list.innerHTML = '';
+        return;
+      }
+      sec.classList.add('has-items');
+      list.innerHTML = items.map((it) => `
+        <div class="history-item">
+          <span><span class="history-iq">IQ ${it.iq}</span> (${it.mode}) · ${it.profile}</span>
+          <span class="history-meta">${it.correct}/${it.total} · θ=${it.theta} · ${it.time} · ${it.date}</span>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('saveBtn').addEventListener('click', () => {
+      if (!lastResult) return;
+      const items = loadHistory();
+      items.unshift(lastResult);
+      try { localStorage.setItem(HISTORY_KEY, JSON.stringify(items.slice(0, 15))); } catch (_) {}
+      renderHistory();
+      const sb = document.getElementById('saveBtn');
+      sb.disabled = true;
+      sb.textContent = 'Zapisano!';
+    });
+
+    document.getElementById('downloadBtn').addEventListener('click', () => {
+      if (!lastResult) return;
+      const txt = [
+        'Test IQ — Raport wyniku (poglądowy / rozrywkowy)',
+        '================================================',
+        `Data: ${lastResult.date}`,
+        `Uczestnik: ${lastResult.profile}`,
+        `Zestaw: ${lastResult.mode}`,
+        `Orientacyjne IQ (IRT 2PL): ${lastResult.iq} (theta = ${lastResult.theta})`,
+        `Poprawne odpowiedzi: ${lastResult.correct} / ${lastResult.total}`,
+        `Czas: ${lastResult.time}`,
+        '',
+        'Uwaga: Zadania są generowane proceduralnie i inspirowane regułami MaRs-IB / Sandia Matrices.',
+        'Wynik nie stanowi profesjonalnej diagnozy psychologicznej.'
+      ].join('\n');
+      const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `wynik-iq-${lastResult.mode.toLowerCase()}-${lastResult.iq}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('clearHistoryBtn').addEventListener('click', () => {
+      try { localStorage.removeItem(HISTORY_KEY); } catch (_) {}
+      renderHistory();
+    });
+  </script>
+</body>
+</html>
