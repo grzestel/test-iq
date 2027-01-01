@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Test IQ — Interaktywny test inteligencji</title>
+  <title>Kolekcja Testów IQ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -12,85 +12,37 @@
   />
   <style>
     :root {
-      /* Material 3 Light Theme (Google Blue tonal palette) */
       --bg: #f0f4f9;
       --bg-subtle: #f8f9fa;
       --surface: #ffffff;
-      --surface-variant: #e8eef5;
       --surface-hover: #f3f6fc;
       --on-surface: #1f1f1f;
       --on-surface-variant: #444746;
-      --outline: #c4c7c5;
       --outline-variant: #e0e3e7;
-
       --primary: #0b57d0;
-      --primary-hover: #0842a0;
-      --on-primary: #ffffff;
       --primary-container: #d3e3fd;
       --on-primary-container: #041e49;
-
-      --success: #146c2e;
-      --success-container: #c4eed0;
-      --on-success-container: #072711;
-
-      --error: #b3261e;
-      --error-container: #f9dedc;
-      --on-error-container: #410e0b;
-
-      --warning: #8f5c00;
-      --warning-container: #ffdf9e;
-
       --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.08);
-      --shadow-2: 0 2px 6px rgba(11, 87, 208, 0.08), 0 4px 16px rgba(0, 0, 0, 0.06);
-      --ripple-color: rgba(11, 87, 208, 0.16);
-      --ripple-on-primary: rgba(255, 255, 255, 0.28);
-
-      --radius-card: 24px;
-      --radius-option: 16px;
-      --radius-pill: 9999px;
-      --font: 'Plus Jakarta Sans', 'Roboto', system-ui, -apple-system, sans-serif;
+      --shadow-2: 0 4px 18px rgba(11, 87, 208, 0.1), 0 2px 8px rgba(0, 0, 0, 0.06);
+      --font: 'Plus Jakarta Sans', 'Roboto', system-ui, sans-serif;
     }
 
     [data-theme="dark"] {
-      /* Material 3 Dark Theme */
       --bg: #111318;
       --bg-subtle: #181b21;
       --surface: #1e2128;
-      --surface-variant: #282c35;
-      --surface-hover: #252932;
+      --surface-hover: #262a34;
       --on-surface: #e3e3e3;
       --on-surface-variant: #c4c7c5;
-      --outline: #5f6368;
       --outline-variant: #343842;
-
       --primary: #a8c7fa;
-      --primary-hover: #c2d9fc;
-      --on-primary: #062e6f;
       --primary-container: #0842a0;
       --on-primary-container: #d3e3fd;
-
-      --success: #6dd58c;
-      --success-container: #0f5223;
-      --on-success-container: #c4eed0;
-
-      --error: #f2b8b5;
-      --error-container: #8c1d18;
-      --on-error-container: #f9dedc;
-
-      --warning: #fdd663;
-      --warning-container: #4d3800;
-
       --shadow-1: 0 1px 3px rgba(0, 0, 0, 0.35);
-      --shadow-2: 0 6px 24px rgba(0, 0, 0, 0.45);
-      --ripple-color: rgba(168, 199, 250, 0.18);
-      --ripple-on-primary: rgba(6, 46, 111, 0.25);
+      --shadow-2: 0 8px 28px rgba(0, 0, 0, 0.45);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: var(--font);
@@ -100,19 +52,17 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 20px 16px 48px;
+      padding: 24px 16px 48px;
       transition: background 0.25s ease, color 0.25s ease;
     }
 
-    /* Top App Bar */
     .topbar {
       width: 100%;
-      max-width: 780px;
+      max-width: 860px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 20px;
-      padding: 4px 4px;
+      margin-bottom: 28px;
     }
 
     .brand {
@@ -120,14 +70,12 @@
       align-items: center;
       gap: 10px;
       font-weight: 700;
-      font-size: 1.05rem;
-      letter-spacing: -0.01em;
-      color: var(--on-surface);
+      font-size: 1.08rem;
     }
 
     .brand-badge {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 12px;
       background: var(--primary-container);
       color: var(--on-primary-container);
@@ -138,751 +86,129 @@
     }
 
     .theme-toggle {
-      position: relative;
-      overflow: hidden;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
       padding: 8px 14px;
-      border-radius: var(--radius-pill);
+      border-radius: 9999px;
       border: 1px solid var(--outline-variant);
       background: var(--surface);
       color: var(--on-surface);
       font-family: inherit;
-      font-size: 0.875rem;
+      font-size: 0.86rem;
       font-weight: 500;
       cursor: pointer;
       box-shadow: var(--shadow-1);
-      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
     }
 
-    .theme-toggle:hover {
-      background: var(--surface-hover);
-    }
+    .theme-toggle:hover { background: var(--surface-hover); }
 
-    .theme-toggle svg {
-      width: 18px;
-      height: 18px;
-    }
+    .container { width: 100%; max-width: 860px; }
 
-    /* Main Card Container */
-    .app-container {
-      width: 100%;
-      max-width: 780px;
-    }
-
-    .card {
-      background: var(--surface);
-      border-radius: var(--radius-card);
-      box-shadow: var(--shadow-2);
-      border: 1px solid var(--outline-variant);
-      overflow: hidden;
-      transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .card-body {
-      padding: 32px;
-    }
-
-    @media (max-width: 600px) {
-      .card-body {
-        padding: 22px 18px;
-      }
-    }
-
-    /* Progress bar at top of card */
-    .progress-track {
-      width: 100%;
-      height: 6px;
-      background: var(--surface-variant);
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--primary);
-      border-radius: 0 999px 999px 0;
-      transition: width 0.35s cubic-bezier(0.2, 0, 0, 1);
-    }
-
-    /* Screens */
-    .screen {
-      display: none;
-      animation: fadeSlide 0.32s cubic-bezier(0.2, 0, 0, 1);
-    }
-
-    .screen.active {
-      display: block;
-    }
-
-    @keyframes fadeSlide {
-      from {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    /* Start Screen */
-    .hero-icon {
-      width: 64px;
-      height: 64px;
-      border-radius: 20px;
-      background: var(--primary-container);
-      color: var(--on-primary-container);
-      display: grid;
-      place-items: center;
-      margin-bottom: 20px;
-    }
-
-    .hero-icon svg {
-      width: 34px;
-      height: 34px;
+    .hero {
+      margin-bottom: 24px;
+      text-align: center;
     }
 
     h1 {
-      font-size: clamp(1.65rem, 3.2vw, 2.2rem);
+      font-size: clamp(1.75rem, 3.6vw, 2.35rem);
       font-weight: 700;
       letter-spacing: -0.025em;
-      line-height: 1.2;
-      margin-bottom: 12px;
-    }
-
-    h2 {
-      font-size: clamp(1.2rem, 2.4vw, 1.45rem);
-      font-weight: 600;
-      letter-spacing: -0.015em;
-      line-height: 1.35;
+      margin-bottom: 8px;
     }
 
     .subtitle {
       font-size: 1rem;
-      line-height: 1.6;
       color: var(--on-surface-variant);
-      max-width: 600px;
-      margin-bottom: 24px;
+      max-width: 560px;
+      margin: 0 auto;
+      line-height: 1.55;
     }
 
-    .info-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-bottom: 28px;
-    }
-
-    @media (max-width: 560px) {
-      .info-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .info-chip {
-      background: var(--bg);
-      border: 1px solid var(--outline-variant);
-      border-radius: 16px;
-      padding: 16px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .info-chip-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: var(--surface);
-      color: var(--primary);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      box-shadow: var(--shadow-1);
-    }
-
-    .info-chip-icon svg {
-      width: 22px;
-      height: 22px;
-    }
-
-    .info-chip-title {
-      font-weight: 600;
-      font-size: 0.95rem;
-      color: var(--on-surface);
-    }
-
-    .info-chip-sub {
-      font-size: 0.8rem;
-      color: var(--on-surface-variant);
-      margin-top: 2px;
-    }
-
-    .note-box {
-      background: var(--bg-subtle);
-      border: 1px solid var(--outline-variant);
-      border-radius: 16px;
-      padding: 14px 16px;
-      font-size: 0.875rem;
-      color: var(--on-surface-variant);
-      line-height: 1.5;
-      margin-bottom: 28px;
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-    }
-
-    .note-box svg {
-      width: 20px;
-      height: 20px;
-      color: var(--primary);
-      flex-shrink: 0;
-      margin-top: 1px;
-    }
-
-    /* Buttons (M3 Pill shape + Ripple) */
-    .btn {
-      position: relative;
-      overflow: hidden;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      border-radius: var(--radius-pill);
-      padding: 13px 26px;
-      font-family: inherit;
-      font-size: 0.95rem;
-      font-weight: 600;
-      border: none;
-      cursor: pointer;
-      transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.12s ease, opacity 0.2s ease;
-    }
-
-    .btn:active {
-      transform: scale(0.98);
-    }
-
-    .btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-      box-shadow: none;
-      transform: none;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: var(--on-primary);
-      box-shadow: 0 1px 3px rgba(11, 87, 208, 0.28);
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      background: var(--primary-hover);
-      box-shadow: 0 3px 10px rgba(11, 87, 208, 0.32);
-    }
-
-    .btn-tonal {
-      background: var(--primary-container);
-      color: var(--on-primary-container);
-    }
-
-    .btn-tonal:hover:not(:disabled) {
-      filter: brightness(0.96);
-    }
-
-    .btn-outlined {
-      background: transparent;
-      color: var(--primary);
-      border: 1px solid var(--outline);
-    }
-
-    .btn-outlined:hover:not(:disabled) {
-      background: var(--surface-hover);
-    }
-
-    .ripple {
-      position: absolute;
-      border-radius: 50%;
-      transform: scale(0);
-      animation: rippleAnim 0.55s linear;
-      pointer-events: none;
-      background: var(--ripple-color);
-    }
-
-    .btn-primary .ripple {
-      background: var(--ripple-on-primary);
-    }
-
-    @keyframes rippleAnim {
-      to {
-        transform: scale(4);
-        opacity: 0;
-      }
-    }
-
-    /* Quiz Header */
-    .quiz-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 22px;
-    }
-
-    .category-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: var(--radius-pill);
-      background: var(--primary-container);
-      color: var(--on-primary-container);
-      font-size: 0.8rem;
-      font-weight: 600;
-    }
-
-    .quiz-meta-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .counter-pill,
-    .timer-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: var(--radius-pill);
-      background: var(--bg);
-      border: 1px solid var(--outline-variant);
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--on-surface-variant);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .timer-pill.warning {
-      background: var(--error-container);
-      color: var(--on-error-container);
-      border-color: transparent;
-    }
-
-    .timer-pill svg {
-      width: 16px;
-      height: 16px;
-    }
-
-    .question-text {
-      margin-bottom: 20px;
-    }
-
-    /* Visual SVG Matrix Area */
-    .visual-stage {
-      background: var(--bg);
-      border: 1px solid var(--outline-variant);
-      border-radius: 18px;
-      padding: 18px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      margin-bottom: 22px;
-    }
-
-    .visual-stage > svg {
-      width: 100%;
-      max-width: 320px;
-      height: auto;
-      display: block;
-    }
-
-    .sequence-stage {
-      background: var(--bg);
-      border: 1px solid var(--outline-variant);
-      border-radius: 18px;
-      padding: 18px 16px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 22px;
-    }
-
-    .seq-item {
-      min-width: 52px;
-      height: 52px;
-      padding: 0 14px;
-      border-radius: 14px;
-      background: var(--surface);
-      border: 1px solid var(--outline-variant);
-      display: grid;
-      place-items: center;
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--on-surface);
-      box-shadow: var(--shadow-1);
-    }
-
-    .seq-item.missing {
-      background: var(--primary-container);
-      color: var(--on-primary-container);
-      border: 1.5px dashed var(--primary);
-    }
-
-    /* Options Grid */
-    .options-grid {
+    .grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-bottom: 26px;
+      gap: 16px;
     }
 
-    @media (max-width: 540px) {
-      .options-grid {
-        grid-template-columns: 1fr;
-      }
+    @media (max-width: 640px) {
+      .grid { grid-template-columns: 1fr; }
     }
 
-    .option-card {
-      position: relative;
-      overflow: hidden;
+    .card-link {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      color: inherit;
+      background: var(--surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: var(--shadow-1);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .card-link:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-2);
+      border-color: var(--primary);
+      background: var(--surface-hover);
+    }
+
+    .card-top {
       display: flex;
       align-items: center;
-      gap: 14px;
-      padding: 14px 16px;
-      border-radius: var(--radius-option);
-      border: 1.5px solid var(--outline-variant);
-      background: var(--surface);
-      color: var(--on-surface);
-      font-family: inherit;
-      font-size: 0.98rem;
-      font-weight: 500;
-      text-align: left;
-      cursor: pointer;
-      transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
+      justify-content: space-between;
+      margin-bottom: 14px;
     }
 
-    .option-card:hover {
-      background: var(--surface-hover);
-      border-color: var(--outline);
-    }
-
-    .option-card.selected {
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
       background: var(--primary-container);
-      border-color: var(--primary);
       color: var(--on-primary-container);
-      font-weight: 600;
-    }
-
-    .option-letter {
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
-      background: var(--bg);
-      color: var(--on-surface-variant);
       display: grid;
       place-items: center;
-      font-weight: 700;
-      font-size: 0.88rem;
-      flex-shrink: 0;
-      transition: background 0.18s ease, color 0.18s ease;
-    }
-
-    .option-card.selected .option-letter {
-      background: var(--primary);
-      color: var(--on-primary);
-    }
-
-    .option-content {
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-      flex: 1;
-      min-width: 0;
-    }
-
-    .option-content svg {
-      width: 64px;
-      height: 64px;
-      display: block;
-    }
-
-    .quiz-actions {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .hint-text {
-      font-size: 0.82rem;
-      color: var(--on-surface-variant);
-    }
-
-    /* Result Screen */
-    .result-hero {
-      text-align: center;
-      padding-bottom: 24px;
-      border-bottom: 1px solid var(--outline-variant);
-      margin-bottom: 24px;
-    }
-
-    .score-label {
-      font-size: 0.85rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--primary);
-      margin-bottom: 8px;
-    }
-
-    .iq-value {
-      font-size: clamp(3rem, 7vw, 4.2rem);
-      font-weight: 700;
-      letter-spacing: -0.04em;
-      line-height: 1.05;
-      color: var(--on-surface);
-    }
-
-    .iq-category {
-      display: inline-block;
-      margin-top: 10px;
-      padding: 6px 16px;
-      border-radius: var(--radius-pill);
-      background: var(--primary-container);
-      color: var(--on-primary-container);
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
-
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin: 22px 0 0;
-    }
-
-    @media (max-width: 520px) {
-      .stats-row {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .stat-box {
-      background: var(--bg);
-      border: 1px solid var(--outline-variant);
-      border-radius: 16px;
-      padding: 14px;
-    }
-
-    .stat-val {
       font-size: 1.25rem;
       font-weight: 700;
-      color: var(--on-surface);
     }
 
-    .stat-lbl {
-      font-size: 0.8rem;
-      color: var(--on-surface-variant);
-      margin-top: 2px;
-    }
-
-    .interpretation-text {
-      font-size: 0.96rem;
-      line-height: 1.65;
-      color: var(--on-surface-variant);
-      margin-bottom: 22px;
-    }
-
-    /* Gaussian Chart */
-    .chart-card {
+    .tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 9999px;
       background: var(--bg);
+      color: var(--primary);
       border: 1px solid var(--outline-variant);
-      border-radius: 20px;
-      padding: 18px 18px 12px;
-      margin-bottom: 24px;
     }
 
-    .chart-title {
+    h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .desc {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-size: 0.9rem;
       font-weight: 600;
-      color: var(--on-surface);
-      margin-bottom: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .chart-title span {
-      font-size: 0.78rem;
-      font-weight: 500;
-      color: var(--on-surface-variant);
-    }
-
-    .chart-card svg {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    .result-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      justify-content: center;
-      margin-bottom: 8px;
-    }
-
-    /* Review Section */
-    .review-section {
-      display: none;
-      margin-top: 28px;
-      padding-top: 24px;
-      border-top: 1px solid var(--outline-variant);
-    }
-
-    .review-section.open {
-      display: block;
-      animation: fadeSlide 0.25s ease;
-    }
-
-    .review-item {
-      background: var(--bg);
-      border: 1px solid var(--outline-variant);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 12px;
-    }
-
-    .review-item.correct {
-      border-left: 4px solid var(--success);
-    }
-
-    .review-item.wrong {
-      border-left: 4px solid var(--error);
-    }
-
-    .review-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 6px;
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-
-    .review-status.ok {
-      color: var(--success);
-    }
-
-    .review-status.bad {
-      color: var(--error);
-    }
-
-    .review-q {
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--on-surface);
-      margin-bottom: 8px;
-    }
-
-    .review-answers {
-      font-size: 0.86rem;
-      color: var(--on-surface-variant);
-      margin-bottom: 6px;
-    }
-
-    .review-exp {
-      font-size: 0.85rem;
-      color: var(--on-surface-variant);
-      background: var(--surface);
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1px solid var(--outline-variant);
-      line-height: 1.5;
-    }
-
-    /* Saved Results History */
-    .history-section {
-      display: none;
-      margin-top: 24px;
-      padding-top: 20px;
-      border-top: 1px solid var(--outline-variant);
-    }
-
-    .history-section.has-items {
-      display: block;
-    }
-
-    .history-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .history-header h3 {
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--on-surface);
-    }
-
-    .history-clear {
-      background: transparent;
-      border: none;
-      color: var(--error);
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      padding: 4px 8px;
-      border-radius: 8px;
-    }
-
-    .history-clear:hover {
-      background: var(--error-container);
-    }
-
-    .history-list {
-      display: grid;
-      gap: 8px;
-    }
-
-    .history-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      background: var(--bg);
-      border: 1px solid var(--outline-variant);
-      border-radius: 14px;
-      padding: 10px 14px;
-      font-size: 0.86rem;
-    }
-
-    .history-iq {
-      font-weight: 700;
       color: var(--primary);
     }
 
-    .history-meta {
-      color: var(--on-surface-variant);
-      font-size: 0.82rem;
-    }
-
-    .footer-disclaimer {
+    .footer {
+      margin-top: 28px;
       text-align: center;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--on-surface-variant);
-      margin-top: 18px;
-      line-height: 1.5;
     }
   </style>
 </head>
@@ -890,948 +216,96 @@
   <header class="topbar">
     <div class="brand">
       <div class="brand-badge">IQ</div>
-      <span>Test Inteligencji</span>
+      <span>Kolekcja Testów IQ</span>
     </div>
-    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Przełącz tryb jasny i ciemny">
-      <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-      </svg>
-      <span id="themeLabel">Tryb ciemny</span>
-    </button>
+    <button class="theme-toggle" id="themeToggle" type="button">Tryb ciemny</button>
   </header>
 
-  <main class="app-container">
-    <div class="card">
-      <div class="progress-track" aria-hidden="true">
-        <div class="progress-fill" id="progressFill"></div>
-      </div>
-
-      <div class="card-body">
-        <!-- EKRAN STARTOWY -->
-        <section id="startScreen" class="screen active">
-          <div class="hero-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7z"></path>
-              <line x1="9" y1="22" x2="15" y2="22"></line>
-            </svg>
-          </div>
-          <h1>Sprawdź swój wynik IQ</h1>
-          <p class="subtitle">
-            Nowoczesny, interaktywny test logicznego myślenia zaprojektowany w duchu Google Material Design 3.
-            Rozwiąż 15 zróżnicowanych zadań o rosnącym poziomie trudności i zobacz swój wynik na krzywej rozkładu Gaussa.
-          </p>
-
-          <div class="info-grid">
-            <div class="info-chip">
-              <div class="info-chip-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <polyline points="12 6 12 12 16 14"></polyline>
-                </svg>
-              </div>
-              <div>
-                <div class="info-chip-title">15 minut</div>
-                <div class="info-chip-sub">Limit czasu</div>
-              </div>
-            </div>
-
-            <div class="info-chip">
-              <div class="info-chip-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="8" y1="6" x2="21" y2="6"></line>
-                  <line x1="8" y1="12" x2="21" y2="12"></line>
-                  <line x1="8" y1="18" x2="21" y2="18"></line>
-                  <line x1="3" y1="6" x2="3.01" y2="6"></line>
-                  <line x1="3" y1="12" x2="3.01" y2="12"></line>
-                  <line x1="3" y1="18" x2="3.01" y2="18"></line>
-                </svg>
-              </div>
-              <div>
-                <div class="info-chip-title">15 pytań</div>
-                <div class="info-chip-sub">Rosnąca trudność</div>
-              </div>
-            </div>
-
-            <div class="info-chip">
-              <div class="info-chip-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="3" width="7" height="7" rx="1"></rect>
-                  <rect x="14" y="3" width="7" height="7" rx="1"></rect>
-                  <rect x="3" y="14" width="7" height="7" rx="1"></rect>
-                  <circle cx="17.5" cy="17.5" r="3.5"></circle>
-                </svg>
-              </div>
-              <div>
-                <div class="info-chip-title">3 kategorie</div>
-                <div class="info-chip-sub">Liczby, logika, SVG</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="note-box">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"></circle>
-              <line x1="12" y1="16" x2="12" y2="12"></line>
-              <line x1="12" y1="8" x2="12.01" y2="8"></line>
-            </svg>
-            <div>
-              <strong>Informacja:</strong> Wynik ma charakter wyłącznie poglądowy i rozrywkowy. Test nie zastępuje profesjonalnej diagnozy psychologicznej (np. skali Wechslera czy matryc Ravena).
-            </div>
-          </div>
-
-          <button class="btn btn-primary" id="startBtn" type="button">
-            <span>Rozpocznij test</span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </button>
-        </section>
-
-        <!-- EKRAN TESTU -->
-        <section id="quizScreen" class="screen">
-          <div class="quiz-meta">
-            <span class="category-badge" id="categoryBadge">Ciąg liczbowy</span>
-            <div class="quiz-meta-right">
-              <span class="counter-pill" id="questionCounter">Pytanie 1 / 15</span>
-              <span class="timer-pill" id="timerPill">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <polyline points="12 6 12 12 16 14"></polyline>
-                </svg>
-                <span id="timerText">15:00</span>
-              </span>
-            </div>
-          </div>
-
-          <h2 class="question-text" id="questionText"></h2>
-          <div id="questionVisual"></div>
-          <div class="options-grid" id="optionsGrid"></div>
-
-          <div class="quiz-actions">
-            <span class="hint-text" id="hintText">Wybierz jedną odpowiedź (A–D)</span>
-            <button class="btn btn-primary" id="nextBtn" type="button" disabled>
-              <span id="nextBtnLabel">Następne pytanie</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </button>
-          </div>
-        </section>
-
-        <!-- EKRAN WYNIKU -->
-        <section id="resultScreen" class="screen">
-          <div class="result-hero">
-            <div class="score-label">Twój orientacyjny wynik IQ</div>
-            <div class="iq-value" id="iqValue">100</div>
-            <div class="iq-category" id="iqCategory">Przeciętny</div>
-
-            <div class="stats-row">
-              <div class="stat-box">
-                <div class="stat-val" id="correctCountVal">0 / 15</div>
-                <div class="stat-lbl">Poprawne odpowiedzi</div>
-              </div>
-              <div class="stat-box">
-                <div class="stat-val" id="timeUsedVal">00:00</div>
-                <div class="stat-lbl">Czas rozwiązania</div>
-              </div>
-              <div class="stat-box">
-                <div class="stat-val" id="percentileVal">50%</div>
-                <div class="stat-lbl">Percentyl populacji</div>
-              </div>
-            </div>
-          </div>
-
-          <p class="interpretation-text" id="interpretationText"></p>
-
-          <div class="chart-card">
-            <div class="chart-title">
-              Rozkład IQ (krzywa Gaussa)
-              <span>Średnia: 100 · Odchylenie standardowe: 15</span>
-            </div>
-            <div id="gaussChart"></div>
-          </div>
-
-          <div class="note-box" style="margin-bottom: 22px;">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
-              <line x1="12" y1="9" x2="12" y2="13"></line>
-              <line x1="12" y1="17" x2="12.01" y2="17"></line>
-            </svg>
-            <div>
-              Ten wynik ma charakter wyłącznie <strong>poglądowy i rozrywkowy</strong>. Został oszacowany na podstawie liczby poprawnych odpowiedzi oraz czasu rozwiązania 15 zadań.
-            </div>
-          </div>
-
-          <div class="result-actions">
-            <button class="btn btn-tonal" id="saveResultBtn" type="button">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
-                <polyline points="17 21 17 13 7 13 7 21"></polyline>
-                <polyline points="7 3 7 8 15 8"></polyline>
-              </svg>
-              <span id="saveResultLabel">Zapisz wynik</span>
-            </button>
-            <button class="btn btn-outlined" id="downloadResultBtn" type="button">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              <span>Pobierz (.txt)</span>
-            </button>
-            <button class="btn btn-tonal" id="reviewBtn" type="button">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                <circle cx="12" cy="12" r="3"></circle>
-              </svg>
-              <span id="reviewBtnLabel">Pokaż odpowiedzi i wyjaśnienia</span>
-            </button>
-            <button class="btn btn-primary" id="restartBtn" type="button">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="23 4 23 10 17 10"></polyline>
-                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
-              </svg>
-              <span>Rozwiąż ponownie</span>
-            </button>
-          </div>
-
-          <div class="history-section" id="historySection">
-            <div class="history-header">
-              <h3>Zapisane wyniki</h3>
-              <button class="history-clear" id="clearHistoryBtn" type="button">Wyczyść historię</button>
-            </div>
-            <div class="history-list" id="historyList"></div>
-          </div>
-
-          <div class="review-section" id="reviewSection"></div>
-        </section>
-      </div>
+  <main class="container">
+    <div class="hero">
+      <h1>Wybierz test</h1>
+      <p class="subtitle">
+        Wszystkie testy działają lokalnie w przeglądarce i mają charakter poglądowy oraz rozrywkowy.
+      </p>
     </div>
 
-    <p class="footer-disclaimer">
-      Material Design 3 · Wszystko działa lokalnie w przeglądarce bez wysyłania danych.
+    <div class="grid">
+      <a class="card-link" href="./test-iq-1/">
+        <div>
+          <div class="card-top">
+            <div class="icon-box">1</div>
+            <span class="tag">15 pytań</span>
+          </div>
+          <h2>Test IQ 1 — Klasyczny</h2>
+          <p class="desc">
+            Ciągi liczbowe, analogie słowne i matryce SVG z krzywą Gaussa, wyjaśnieniami oraz zapisem wyniku.
+          </p>
+        </div>
+        <span class="cta">Uruchom test →</span>
+      </a>
+
+      <a class="card-link" href="./test-iq-2/">
+        <div>
+          <div class="card-top">
+            <div class="icon-box">2</div>
+            <span class="tag">Matryce</span>
+          </div>
+          <h2>Test IQ 2</h2>
+          <p class="desc">
+            Druga wersja testu IQ dodana do kolekcji. Sprawdź się w innym zestawie zadań logicznych.
+          </p>
+        </div>
+        <span class="cta">Uruchom test →</span>
+      </a>
+
+      <a class="card-link" href="./test-iq-3/">
+        <div>
+          <div class="card-top">
+            <div class="icon-box">3</div>
+            <span class="tag">Losowy · IRT</span>
+          </div>
+          <h2>MaRs-IB &amp; Sandia Matrices</h2>
+          <p class="desc">
+            Losowe matryce 3×3 w dwóch stylach do wyboru, wynik w modelu IRT (2PL), opcjonalny nick, wiek i płeć oraz zapis wyniku.
+          </p>
+        </div>
+        <span class="cta">Uruchom test →</span>
+      </a>
+
+      <a class="card-link" href="./test-dla-dziecka/">
+        <div>
+          <div class="card-top">
+            <div class="icon-box">★</div>
+            <span class="tag">Dla dzieci</span>
+          </div>
+          <h2>Test dla dziecka</h2>
+          <p class="desc">
+            Przyjazny, kolorowy test logiczny przygotowany specjalnie z myślą o młodszych uczestnikach.
+          </p>
+        </div>
+        <span class="cta">Uruchom test →</span>
+      </a>
+    </div>
+
+    <p class="footer">
+      GitHub Pages · Wyniki mają charakter wyłącznie poglądowy i nie zastępują diagnozy psychologicznej.
     </p>
   </main>
 
   <script>
-    // ---------- Pomocnicze generatory SVG dla zagadek wizualnych ----------
-    function svgCellBox(inner, isMissing = false) {
-      if (isMissing) {
-        return `<rect x="4" y="4" width="72" height="72" rx="14" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2.5" stroke-dasharray="6 4"/>
-                <text x="40" y="49" text-anchor="middle" font-size="28" font-weight="700" fill="var(--on-primary-container)">?</text>`;
-      }
-      return `<rect x="4" y="4" width="72" height="72" rx="14" fill="var(--surface)" stroke="var(--outline-variant)" stroke-width="2"/>${inner}`;
+    const btn = document.getElementById('themeToggle');
+    function setTheme(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      btn.textContent = t === 'dark' ? 'Tryb jasny' : 'Tryb ciemny';
+      try { localStorage.setItem('iq-hub-theme', t); } catch (_) {}
     }
-
-    function arrowShapes(deg) {
-      return `<g transform="rotate(${deg} 40 40)">
-        <line x1="40" y1="58" x2="40" y2="24" stroke="var(--primary)" stroke-width="5" stroke-linecap="round"/>
-        <polyline points="27,36 40,22 53,36" fill="none" stroke="var(--primary)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-      </g>`;
-    }
-
-    function shapesRowMatrix(count, shape) {
-      const coords = {
-        1: [[40, 40]],
-        2: [[26, 40], [54, 40]],
-        3: [[20, 40], [40, 40], [60, 40]],
-        4: [[26, 26], [54, 26], [26, 54], [54, 54]],
-        5: [[22, 22], [58, 22], [40, 40], [22, 58], [58, 58]],
-        6: [[22, 22], [40, 22], [58, 22], [22, 58], [40, 58], [58, 58]]
-      };
-      const pts = coords[count] || [[40, 40]];
-      return pts.map(([x, y]) => {
-        if (shape === 'circle') return `<circle cx="${x}" cy="${y}" r="8" fill="var(--primary)"/>`;
-        if (shape === 'square') return `<rect x="${x - 7}" y="${y - 7}" width="14" height="14" rx="2.5" fill="var(--primary)"/>`;
-        if (shape === 'triangle') return `<polygon points="${x},${y - 8} ${x - 8},${y + 7} ${x + 8},${y + 7}" fill="var(--primary)"/>`;
-        return '';
-      }).join('');
-    }
-
-    function shapeWithLines(shape, hLine, vLine) {
-      let base = '';
-      if (shape === 'square') {
-        base = `<rect x="16" y="16" width="48" height="48" rx="6" fill="none" stroke="var(--primary)" stroke-width="3.5"/>`;
-      } else if (shape === 'circle') {
-        base = `<circle cx="40" cy="40" r="24" fill="none" stroke="var(--primary)" stroke-width="3.5"/>`;
-      } else if (shape === 'diamond') {
-        base = `<polygon points="40,14 66,40 40,66 14,40" fill="none" stroke="var(--primary)" stroke-width="3.5" stroke-linejoin="round"/>`;
-      }
-      const h = hLine ? `<line x1="16" y1="40" x2="64" y2="40" stroke="var(--on-surface)" stroke-width="3.2" stroke-linecap="round"/>` : '';
-      const v = vLine ? `<line x1="40" y1="16" x2="40" y2="64" stroke="var(--on-surface)" stroke-width="3.2" stroke-linecap="round"/>` : '';
-      return base + h + v;
-    }
-
-    function quadrantCircle(qIndex) {
-      // qIndex: 0=top-right, 1=bottom-right, 2=bottom-left, 3=top-left
-      const paths = [
-        'M40,40 L40,16 A24,24 0 0,1 64,40 Z',
-        'M40,40 L64,40 A24,24 0 0,1 40,64 Z',
-        'M40,40 L40,64 A24,24 0 0,1 16,40 Z',
-        'M40,40 L16,40 A24,24 0 0,1 40,16 Z'
-      ];
-      return `
-        <circle cx="40" cy="40" r="24" fill="none" stroke="var(--outline)" stroke-width="2.5"/>
-        <line x1="16" y1="40" x2="64" y2="40" stroke="var(--outline)" stroke-width="1.5"/>
-        <line x1="40" y1="16" x2="40" y2="64" stroke="var(--outline)" stroke-width="1.5"/>
-        <path d="${paths[qIndex % 4]}" fill="var(--primary)"/>
-      `;
-    }
-
-    function dotGrid(count) {
-      const grids = {
-        1: [[40, 40]],
-        2: [[28, 40], [52, 40]],
-        3: [[22, 40], [40, 40], [58, 40]],
-        4: [[28, 28], [52, 28], [28, 52], [52, 52]],
-        5: [[24, 24], [56, 24], [40, 40], [24, 56], [56, 56]],
-        6: [[24, 28], [40, 28], [56, 28], [24, 52], [40, 52], [56, 52]],
-        8: [[22, 24], [40, 24], [58, 24], [22, 40], [58, 40], [22, 56], [40, 56], [58, 56]],
-        9: [[22, 22], [40, 22], [58, 22], [22, 40], [40, 40], [58, 40], [22, 58], [40, 58], [58, 58]]
-      };
-      return (grids[count] || []).map(([x, y]) => `<circle cx="${x}" cy="${y}" r="6" fill="var(--primary)"/>`).join('');
-    }
-
-    function matrix3x3SVG(cells) {
-      let body = '';
-      for (let i = 0; i < 9; i++) {
-        const col = i % 3;
-        const row = Math.floor(i / 3);
-        const x = col * 86;
-        const y = row * 86;
-        body += `<g transform="translate(${x}, ${y})">${cells[i] === null ? svgCellBox('', true) : svgCellBox(cells[i])}</g>`;
-      }
-      return `<svg viewBox="0 0 252 252" aria-label="Matryca 3 na 3">${body}</svg>`;
-    }
-
-    function wrapOptionSVG(inner) {
-      return `<svg viewBox="0 0 80 80" aria-hidden="true">${inner}</svg>`;
-    }
-
-    // ---------- Baza 15 pytań o rosnącym poziomie trudności ----------
-    const QUESTIONS = [
-      {
-        category: 'Ciąg liczbowy',
-        text: 'Jaka liczba powinna uzupełnić poniższy ciąg?',
-        sequence: ['2', '4', '8', '16', '?'],
-        options: ['24', '30', '32', '36'],
-        correct: 2,
-        explanation: 'Każda kolejna liczba jest mnożona przez 2 (2×2=4, 4×2=8, 8×2=16, 16×2=32).'
-      },
-      {
-        category: 'Analogia słowna',
-        text: 'Uzupełnij analogię: Książka jest dla czytelnika, jak muzyka jest dla…',
-        options: ['Kompozytora', 'Słuchacza', 'Instrumentu', 'Dźwięku'],
-        correct: 1,
-        explanation: 'Czytelnik to odbiorca książki, natomiast słuchacz to odbiorca muzyki.'
-      },
-      {
-        category: 'Zagadka wizualna',
-        text: 'W którą stronę powinna być skierowana czwarta strzałka?',
-        visual: `<svg viewBox="0 0 338 82" aria-label="Sekwencja strzałek">
-          <g transform="translate(0,1)">${svgCellBox(arrowShapes(0))}</g>
-          <g transform="translate(86,1)">${svgCellBox(arrowShapes(90))}</g>
-          <g transform="translate(172,1)">${svgCellBox(arrowShapes(180))}</g>
-          <g transform="translate(258,1)">${svgCellBox('', true)}</g>
-        </svg>`,
-        options: [
-          { svg: wrapOptionSVG(arrowShapes(270)), label: 'W lewo (270°)' },
-          { svg: wrapOptionSVG(arrowShapes(0)), label: 'W górę (0°)' },
-          { svg: wrapOptionSVG(arrowShapes(90)), label: 'W prawo (90°)' },
-          { svg: wrapOptionSVG(arrowShapes(135)), label: 'W prawo w dół (135°)' }
-        ],
-        correct: 0,
-        explanation: 'Strzałka obraca się zgodnie z ruchem wskazówek zegara o 90° na każdym kroku: góra → prawo → dół → lewo.'
-      },
-      {
-        category: 'Ciąg liczbowy',
-        text: 'Wskaż brakującą liczbę w ciągu:',
-        sequence: ['3', '6', '9', '12', '?'],
-        options: ['14', '15', '16', '18'],
-        correct: 1,
-        explanation: 'Jest to ciąg arytmetyczny o różnicy +3 (12 + 3 = 15).'
-      },
-      {
-        category: 'Logika',
-        text: 'Jeśli wszyscy lekarze mają dyplom, a Anna jest lekarzem, to który wniosek jest na pewno prawdziwy?',
-        options: [
-          'Anna jest chirurgiem',
-          'Każdy, kto ma dyplom, jest lekarzem',
-          'Anna ma dyplom',
-          'Anna nie ma dyplomu'
-        ],
-        correct: 2,
-        explanation: 'Ze zdania ogólnego „wszyscy lekarze mają dyplom” oraz faktu, że Anna jest lekarzem, bezpośrednio wynika, że Anna ma dyplom.'
-      },
-      {
-        category: 'Matryca wizualna',
-        text: 'Jakiego elementu brakuje w prawym dolnym rogu matrycy?',
-        visual: matrix3x3SVG([
-          shapesRowMatrix(1, 'circle'), shapesRowMatrix(2, 'circle'), shapesRowMatrix(3, 'circle'),
-          shapesRowMatrix(2, 'square'), shapesRowMatrix(3, 'square'), shapesRowMatrix(4, 'square'),
-          shapesRowMatrix(3, 'triangle'), shapesRowMatrix(4, 'triangle'), null
-        ]),
-        options: [
-          { svg: wrapOptionSVG(shapesRowMatrix(5, 'triangle')), label: '5 trójkątów' },
-          { svg: wrapOptionSVG(shapesRowMatrix(4, 'triangle')), label: '4 trójkąty' },
-          { svg: wrapOptionSVG(shapesRowMatrix(5, 'circle')), label: '5 kółek' },
-          { svg: wrapOptionSVG(shapesRowMatrix(6, 'triangle')), label: '6 trójkątów' }
-        ],
-        correct: 0,
-        explanation: 'W każdym wierszu ten sam kształt powtarza się, a jego liczba rośnie o 1 (3 → 4 → 5 trójkątów).'
-      },
-      {
-        category: 'Ciąg liczbowy',
-        text: 'Która liczba powinna zastąpić znak zapytania?',
-        sequence: ['1', '1', '2', '3', '5', '8', '?'],
-        options: ['11', '12', '13', '15'],
-        correct: 2,
-        explanation: 'To ciąg Fibonacciego – każda kolejna liczba jest sumą dwóch poprzednich (5 + 8 = 13).'
-      },
-      {
-        category: 'Analogia słowna',
-        text: 'Termometr jest do temperatury, jak barometr jest do…',
-        options: ['Wilgotności', 'Wiatru', 'Ciśnienia', 'Wysokości'],
-        correct: 2,
-        explanation: 'Termometr służy do pomiaru temperatury, a barometr do pomiaru ciśnienia atmosferycznego.'
-      },
-      {
-        category: 'Matryca wizualna',
-        text: 'Który rysunek logicznie uzupełnia matrycę?',
-        visual: matrix3x3SVG([
-          shapeWithLines('square', false, false), shapeWithLines('square', true, false), shapeWithLines('square', true, true),
-          shapeWithLines('circle', false, false), shapeWithLines('circle', false, true), shapeWithLines('circle', true, true),
-          shapeWithLines('diamond', false, false), shapeWithLines('diamond', true, false), null
-        ]),
-        options: [
-          { svg: wrapOptionSVG(shapeWithLines('diamond', false, true)), label: 'Romb z linią pionową' },
-          { svg: wrapOptionSVG(shapeWithLines('diamond', true, true)), label: 'Romb z krzyżykiem' },
-          { svg: wrapOptionSVG(shapeWithLines('square', true, true)), label: 'Kwadrat z krzyżykiem' },
-          { svg: wrapOptionSVG(shapeWithLines('diamond', true, false)), label: 'Romb z linią poziomą' }
-        ],
-        correct: 1,
-        explanation: 'W każdym wierszu figura pozostaje ta sama, w 2. kolumnie zyskuje jedną linię, a w 3. kolumnie obie linie (krzyżyk).'
-      },
-      {
-        category: 'Ciąg liczbowy',
-        text: 'Znajdź kolejną liczbę w poniższym ciągu:',
-        sequence: ['2', '6', '12', '20', '30', '?'],
-        options: ['38', '40', '42', '44'],
-        correct: 2,
-        explanation: 'Różnice między kolejnymi wyrazami rosną o 2: +4, +6, +8, +10, więc następna to +12 (30 + 12 = 42).'
-      },
-      {
-        category: 'Logika',
-        text: 'Tomek jest wyższy od Piotra. Marek jest niższy od Piotra. Kto jest najwyższy?',
-        options: ['Piotr', 'Marek', 'Tomek', 'Nie da się ustalić'],
-        correct: 2,
-        explanation: 'Kolejność wzrostu od najwyższego: Tomek > Piotr > Marek.'
-      },
-      {
-        category: 'Matryca wizualna',
-        text: 'Wskaż brakujący element w ostatnim polu matrycy:',
-        visual: matrix3x3SVG([
-          quadrantCircle(3), quadrantCircle(0), quadrantCircle(1),
-          quadrantCircle(0), quadrantCircle(1), quadrantCircle(2),
-          quadrantCircle(1), quadrantCircle(2), null
-        ]),
-        options: [
-          { svg: wrapOptionSVG(quadrantCircle(0)), label: 'Prawa górna ćwiartka' },
-          { svg: wrapOptionSVG(quadrantCircle(3)), label: 'Lewa górna ćwiartka' },
-          { svg: wrapOptionSVG(quadrantCircle(1)), label: 'Prawa dolna ćwiartka' },
-          { svg: wrapOptionSVG(quadrantCircle(2)), label: 'Lewa dolna ćwiartka' }
-        ],
-        correct: 1,
-        explanation: 'Zacieniona ćwiartka przesuwa się zgodnie z ruchem wskazówek zegara o jeden krok zarówno w prawo, jak i w dół. Po lewej dolnej następuje lewa górna.'
-      },
-      {
-        category: 'Ciąg liczbowy',
-        text: 'Jaka liczba uzupełnia poniższy ciąg kwadratów?',
-        sequence: ['1', '4', '9', '16', '25', '36', '?'],
-        options: ['45', '48', '49', '54'],
-        correct: 2,
-        explanation: 'Są to kwadraty kolejnych liczb naturalnych: 1², 2², 3², 4², 5², 6², 7² = 49.'
-      },
-      {
-        category: 'Analogia i logika',
-        text: 'Które słowo nie pasuje do pozostałych?',
-        options: ['Kwadrat', 'Trójkąt', 'Sześcian', 'Koło'],
-        correct: 2,
-        explanation: 'Sześcian jest bryłą przestrzenną (3D), natomiast pozostałe to figury płaskie (2D).'
-      },
-      {
-        category: 'Matryca wizualna',
-        text: 'Ile kropek powinno znaleźć się w brakującym polu?',
-        visual: matrix3x3SVG([
-          dotGrid(1), dotGrid(2), dotGrid(3),
-          dotGrid(2), dotGrid(4), dotGrid(6),
-          dotGrid(3), dotGrid(6), null
-        ]),
-        options: [
-          { svg: wrapOptionSVG(dotGrid(8)), label: '8 kropek' },
-          { svg: wrapOptionSVG(dotGrid(9)), label: '9 kropek' },
-          { svg: wrapOptionSVG(dotGrid(6)), label: '6 kropek' },
-          { svg: wrapOptionSVG(dotGrid(4)), label: '4 kropki' }
-        ],
-        correct: 1,
-        explanation: 'Liczba kropek w każdej komórce to iloczyn numeru wiersza i kolumny (3 × 3 = 9) albo suma kropek w dwóch pierwszych kolumnach (3 + 6 = 9).'
-      }
-    ];
-
-    // ---------- Stan aplikacji ----------
-    const TOTAL_TIME_SEC = 15 * 60;
-    const LETTERS = ['A', 'B', 'C', 'D'];
-    let currentIndex = 0;
-    let userAnswers = [];
-    let selectedOption = null;
-    let remainingSec = TOTAL_TIME_SEC;
-    let timerInterval = null;
-    let startTimeMs = 0;
-    let lastResult = null;
-    const HISTORY_KEY = 'iq-test-history-v1';
-
-    // ---------- Elementy DOM ----------
-    const startScreen = document.getElementById('startScreen');
-    const quizScreen = document.getElementById('quizScreen');
-    const resultScreen = document.getElementById('resultScreen');
-    const progressFill = document.getElementById('progressFill');
-
-    const categoryBadge = document.getElementById('categoryBadge');
-    const questionCounter = document.getElementById('questionCounter');
-    const timerPill = document.getElementById('timerPill');
-    const timerText = document.getElementById('timerText');
-    const questionText = document.getElementById('questionText');
-    const questionVisual = document.getElementById('questionVisual');
-    const optionsGrid = document.getElementById('optionsGrid');
-    const nextBtn = document.getElementById('nextBtn');
-    const nextBtnLabel = document.getElementById('nextBtnLabel');
-
-    const themeToggle = document.getElementById('themeToggle');
-    const themeIcon = document.getElementById('themeIcon');
-    const themeLabel = document.getElementById('themeLabel');
-
-    // ---------- Efekt fali (Material Ripple) ----------
-    document.addEventListener('click', (e) => {
-      const target = e.target.closest('.btn, .option-card, .theme-toggle');
-      if (!target || target.disabled) return;
-      const circle = document.createElement('span');
-      const diameter = Math.max(target.clientWidth, target.clientHeight);
-      const radius = diameter / 2;
-      const rect = target.getBoundingClientRect();
-      circle.style.width = circle.style.height = `${diameter}px`;
-      circle.style.left = `${e.clientX - rect.left - radius}px`;
-      circle.style.top = `${e.clientY - rect.top - radius}px`;
-      circle.classList.add('ripple');
-      const old = target.querySelector('.ripple');
-      if (old) old.remove();
-      target.appendChild(circle);
+    btn.addEventListener('click', () => {
+      setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
     });
-
-    // ---------- Przełącznik trybu jasnego / ciemnego (M3 Dark Theme) ----------
-    function applyTheme(theme) {
-      document.documentElement.setAttribute('data-theme', theme);
-      if (theme === 'dark') {
-        themeLabel.textContent = 'Tryb jasny';
-        themeIcon.innerHTML = `<circle cx="12" cy="12" r="5"></circle>
-          <line x1="12" y1="1" x2="12" y2="3"></line>
-          <line x1="12" y1="21" x2="12" y2="23"></line>
-          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-          <line x1="1" y1="12" x2="3" y2="12"></line>
-          <line x1="21" y1="12" x2="23" y2="12"></line>
-          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>`;
-      } else {
-        themeLabel.textContent = 'Tryb ciemny';
-        themeIcon.innerHTML = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>`;
-      }
-      try {
-        localStorage.setItem('iq-theme', theme);
-      } catch (_) {}
-    }
-
-    themeToggle.addEventListener('click', () => {
-      const current = document.documentElement.getAttribute('data-theme');
-      applyTheme(current === 'dark' ? 'light' : 'dark');
-    });
-
     try {
-      const savedTheme = localStorage.getItem('iq-theme');
-      if (savedTheme === 'dark' || savedTheme === 'light') {
-        applyTheme(savedTheme);
-      }
+      const saved = localStorage.getItem('iq-hub-theme');
+      if (saved === 'dark' || saved === 'light') setTheme(saved);
     } catch (_) {}
-
-    // ---------- Nawigacja między ekranami ----------
-    function showScreen(screenEl) {
-      [startScreen, quizScreen, resultScreen].forEach((el) => el.classList.remove('active'));
-      screenEl.classList.add('active');
-    }
-
-    function formatTime(sec) {
-      const s = Math.max(0, Math.floor(sec));
-      const m = Math.floor(s / 60);
-      const r = s % 60;
-      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
-    }
-
-    function startTimer() {
-      clearInterval(timerInterval);
-      remainingSec = TOTAL_TIME_SEC;
-      timerText.textContent = formatTime(remainingSec);
-      timerPill.classList.remove('warning');
-
-      timerInterval = setInterval(() => {
-        remainingSec--;
-        timerText.textContent = formatTime(remainingSec);
-        if (remainingSec <= 120) {
-          timerPill.classList.add('warning');
-        }
-        if (remainingSec <= 0) {
-          clearInterval(timerInterval);
-          finishQuiz();
-        }
-      }, 1000);
-    }
-
-    function startQuiz() {
-      currentIndex = 0;
-      userAnswers = new Array(QUESTIONS.length).fill(null);
-      selectedOption = null;
-      startTimeMs = Date.now();
-      showScreen(quizScreen);
-      document.getElementById('reviewSection').classList.remove('open');
-      document.getElementById('reviewBtnLabel').textContent = 'Pokaż odpowiedzi i wyjaśnienia';
-      renderQuestion();
-      startTimer();
-    }
-
-    function renderQuestion() {
-      const q = QUESTIONS[currentIndex];
-      selectedOption = userAnswers[currentIndex];
-
-      categoryBadge.textContent = q.category;
-      questionCounter.textContent = `Pytanie ${currentIndex + 1} / ${QUESTIONS.length}`;
-      questionText.textContent = q.text;
-      progressFill.style.width = `${((currentIndex + 1) / QUESTIONS.length) * 100}%`;
-
-      if (q.sequence) {
-        questionVisual.innerHTML = `<div class="sequence-stage">${q.sequence
-          .map((item) => `<div class="seq-item${item === '?' ? ' missing' : ''}">${item}</div>`)
-          .join('')}</div>`;
-      } else if (q.visual) {
-        questionVisual.innerHTML = `<div class="visual-stage">${q.visual}</div>`;
-      } else {
-        questionVisual.innerHTML = '';
-      }
-
-      optionsGrid.innerHTML = '';
-      q.options.forEach((opt, idx) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'option-card' + (selectedOption === idx ? ' selected' : '');
-        const content =
-          typeof opt === 'string'
-            ? `<span>${opt}</span>`
-            : `<div style="display:flex;align-items:center;gap:12px;">${opt.svg}<span>${opt.label}</span></div>`;
-        btn.innerHTML = `
-          <span class="option-letter">${LETTERS[idx]}</span>
-          <span class="option-content">${content}</span>
-        `;
-        btn.addEventListener('click', () => {
-          selectedOption = idx;
-          userAnswers[currentIndex] = idx;
-          optionsGrid.querySelectorAll('.option-card').forEach((c, i) => {
-            c.classList.toggle('selected', i === idx);
-          });
-          nextBtn.disabled = false;
-        });
-        optionsGrid.appendChild(btn);
-      });
-
-      nextBtn.disabled = selectedOption === null;
-      nextBtnLabel.textContent = currentIndex === QUESTIONS.length - 1 ? 'Zakończ test' : 'Następne pytanie';
-    }
-
-    nextBtn.addEventListener('click', () => {
-      if (selectedOption === null) return;
-      if (currentIndex < QUESTIONS.length - 1) {
-        currentIndex++;
-        renderQuestion();
-      } else {
-        finishQuiz();
-      }
-    });
-
-    // ---------- Obliczanie wyniku IQ i percentyla ----------
-    function erf(x) {
-      const sign = x >= 0 ? 1 : -1;
-      x = Math.abs(x);
-      const a1 = 0.254829592, a2 = -0.284496736, a3 = 1.421413741;
-      const a4 = -1.453152027, a5 = 1.061405429, p = 0.3275911;
-      const t = 1 / (1 + p * x);
-      const y = 1 - (((((a5 * t + a4) * t) + a3) * t + a2) * t + a1) * t * Math.exp(-x * x);
-      return sign * y;
-    }
-
-    function iqToPercentile(iq) {
-      const z = (iq - 100) / 15;
-      const pct = 0.5 * (1 + erf(z / Math.SQRT2)) * 100;
-      return Math.min(99.9, Math.max(0.1, pct));
-    }
-
-    function getInterpretation(iq) {
-      if (iq >= 130) {
-        return {
-          label: 'Bardzo wysoki',
-          text: 'Znakomity wynik! Wykazałeś się świetną zdolnością dostrzegania wzorców, abstrakcyjnego rozumowania oraz sprawnego rozwiązywania problemów pod presją czasu.'
-        };
-      }
-      if (iq >= 115) {
-        return {
-          label: 'Powyżej przeciętnej',
-          text: 'Świetnie Ci poszło! Twój wynik wskazuje na dobrze rozwinięte myślenie logiczno-analityczne oraz sprawność w rozpoznawaniu zależności liczbowych i wizualnych.'
-        };
-      }
-      if (iq >= 90) {
-        return {
-          label: 'Przeciętny (norma)',
-          text: 'Solidny wynik mieszczący się w szerokiej normie populacyjnej. Bardzo dobrze radzisz sobie z zadaniami wymagającymi uporządkowanego myślenia i analizy.'
-        };
-      }
-      return {
-        label: 'Poniżej średniej testu',
-        text: 'Ten test ma charakter wyłącznie rozrywkowy i na wynik mogły wpłynąć pośpiech lub zmęczenie. Spróbuj ponownie na spokojnie i przejrzyj wyjaśnienia pytań!'
-      };
-    }
-
-    function renderGaussChart(userIQ) {
-      const width = 640;
-      const height = 220;
-      const padX = 36;
-      const padTop = 34;
-      const padBottom = 38;
-      const plotW = width - padX * 2;
-      const plotH = height - padTop - padBottom;
-
-      const minIQ = 55;
-      const maxIQ = 145;
-      const mean = 100;
-      const sd = 15;
-
-      const xScale = (iq) => padX + ((iq - minIQ) / (maxIQ - minIQ)) * plotW;
-      const pdf = (iq) => Math.exp(-0.5 * Math.pow((iq - mean) / sd, 2));
-      const yScale = (val) => padTop + plotH - val * (plotH - 8);
-
-      let curvePath = '';
-      for (let iq = minIQ; iq <= maxIQ; iq += 1) {
-        const x = xScale(iq);
-        const y = yScale(pdf(iq));
-        curvePath += iq === minIQ ? `M ${x.toFixed(2)} ${y.toFixed(2)}` : ` L ${x.toFixed(2)} ${y.toFixed(2)}`;
-      }
-
-      const clampedIQ = Math.min(maxIQ, Math.max(minIQ, userIQ));
-      let fillPath = `M ${xScale(minIQ).toFixed(2)} ${(padTop + plotH).toFixed(2)}`;
-      for (let iq = minIQ; iq <= clampedIQ; iq += 1) {
-        fillPath += ` L ${xScale(iq).toFixed(2)} ${yScale(pdf(iq)).toFixed(2)}`;
-      }
-      fillPath += ` L ${xScale(clampedIQ).toFixed(2)} ${(padTop + plotH).toFixed(2)} Z`;
-
-      const ux = xScale(clampedIQ);
-      const uy = yScale(pdf(clampedIQ));
-      const ticks = [55, 70, 85, 100, 115, 130, 145];
-
-      const ticksSVG = ticks.map((t) => {
-        const tx = xScale(t);
-        return `
-          <line x1="${tx}" y1="${padTop + plotH}" x2="${tx}" y2="${padTop + plotH + 6}" stroke="var(--outline)" stroke-width="1.2"/>
-          <text x="${tx}" y="${padTop + plotH + 22}" text-anchor="middle" font-size="12" fill="var(--on-surface-variant)" font-weight="${t === 100 ? '700' : '500'}">${t}</text>
-        `;
-      }).join('');
-
-      document.getElementById('gaussChart').innerHTML = `
-        <svg viewBox="0 0 ${width} ${height}" role="img" aria-label="Wykres krzywej Gaussa dla wyniku IQ ${userIQ}">
-          <defs>
-            <linearGradient id="iqFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="var(--primary)" stop-opacity="0.32"/>
-              <stop offset="100%" stop-color="var(--primary)" stop-opacity="0.04"/>
-            </linearGradient>
-          </defs>
-          <line x1="${padX}" y1="${padTop + plotH}" x2="${width - padX}" y2="${padTop + plotH}" stroke="var(--outline)" stroke-width="1.4"/>
-          <path d="${fillPath}" fill="url(#iqFill)"/>
-          <path d="${curvePath}" fill="none" stroke="var(--primary)" stroke-width="3" stroke-linecap="round"/>
-          <line x1="${xScale(100)}" y1="${yScale(pdf(100))}" x2="${xScale(100)}" y2="${padTop + plotH}" stroke="var(--outline)" stroke-width="1.2" stroke-dasharray="4 4"/>
-          <line x1="${ux}" y1="${uy}" x2="${ux}" y2="${padTop + plotH}" stroke="var(--error)" stroke-width="2" stroke-dasharray="4 3"/>
-          <circle cx="${ux}" cy="${uy}" r="6.5" fill="var(--surface)" stroke="var(--error)" stroke-width="3"/>
-          <rect x="${Math.min(width - 96, Math.max(8, ux - 42))}" y="${Math.max(4, uy - 34)}" width="84" height="24" rx="12" fill="var(--error)"/>
-          <text x="${Math.min(width - 54, Math.max(50, ux))}" y="${Math.max(20, uy - 18)}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">Twój: ${userIQ}</text>
-          ${ticksSVG}
-        </svg>
-      `;
-    }
-
-    function renderReview() {
-      const reviewSection = document.getElementById('reviewSection');
-      reviewSection.innerHTML = QUESTIONS.map((q, idx) => {
-        const ua = userAnswers[idx];
-        const isOk = ua === q.correct;
-        const optText = (o) => (typeof o === 'string' ? o : o.label);
-        const userLabel = ua !== null ? `${LETTERS[ua]} – ${optText(q.options[ua])}` : 'Brak odpowiedzi';
-        const correctLabel = `${LETTERS[q.correct]} – ${optText(q.options[q.correct])}`;
-
-        return `
-          <div class="review-item ${isOk ? 'correct' : 'wrong'}">
-            <div class="review-head">
-              <span>${idx + 1}. ${q.category}</span>
-              <span class="review-status ${isOk ? 'ok' : 'bad'}">${isOk ? 'Poprawnie' : 'Niepoprawnie'}</span>
-            </div>
-            <div class="review-q">${q.text}</div>
-            <div class="review-answers">
-              Twoja odpowiedź: <strong>${userLabel}</strong> · Poprawna: <strong>${correctLabel}</strong>
-            </div>
-            <div class="review-exp">${q.explanation}</div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function finishQuiz() {
-      clearInterval(timerInterval);
-      const elapsedSec = Math.min(TOTAL_TIME_SEC, Math.max(1, Math.round((Date.now() - startTimeMs) / 1000)));
-      const correctCount = QUESTIONS.reduce((acc, q, idx) => acc + (userAnswers[idx] === q.correct ? 1 : 0), 0);
-
-      // Poglądowe oszacowanie IQ na podstawie liczby poprawnych odpowiedzi i niewielkiego bonusu za czas
-      const accuracy = correctCount / QUESTIONS.length;
-      const baseIQ = 75 + accuracy * 55; // zakres 75–130
-      const timeFactor = correctCount >= 8 ? ((TOTAL_TIME_SEC - elapsedSec) / TOTAL_TIME_SEC) * 8 : 0;
-      const estimatedIQ = Math.round(Math.min(145, Math.max(70, baseIQ + timeFactor)));
-
-      const pct = iqToPercentile(estimatedIQ);
-      const interp = getInterpretation(estimatedIQ);
-
-      document.getElementById('iqValue').textContent = estimatedIQ;
-      document.getElementById('iqCategory').textContent = interp.label;
-      document.getElementById('correctCountVal').textContent = `${correctCount} / ${QUESTIONS.length}`;
-      document.getElementById('timeUsedVal').textContent = formatTime(elapsedSec);
-      document.getElementById('percentileVal').textContent = `${pct.toFixed(pct < 10 || pct > 90 ? 1 : 0)}%`;
-      document.getElementById('interpretationText').textContent = interp.text;
-
-      lastResult = {
-        iq: estimatedIQ,
-        category: interp.label,
-        correct: correctCount,
-        total: QUESTIONS.length,
-        time: formatTime(elapsedSec),
-        percentile: `${pct.toFixed(pct < 10 || pct > 90 ? 1 : 0)}%`,
-        date: new Date().toLocaleString('pl-PL', {
-          day: '2-digit',
-          month: '2-digit',
-          year: 'numeric',
-          hour: '2-digit',
-          minute: '2-digit'
-        })
-      };
-
-      const saveBtn = document.getElementById('saveResultBtn');
-      saveBtn.disabled = false;
-      document.getElementById('saveResultLabel').textContent = 'Zapisz wynik';
-
-      progressFill.style.width = '100%';
-      renderGaussChart(estimatedIQ);
-      renderReview();
-      renderHistory();
-      showScreen(resultScreen);
-    }
-
-    // ---------- Zapis wyniku w localStorage i eksport .txt ----------
-    function loadHistory() {
-      try {
-        const raw = localStorage.getItem(HISTORY_KEY);
-        return raw ? JSON.parse(raw) : [];
-      } catch (_) {
-        return [];
-      }
-    }
-
-    function saveHistory(items) {
-      try {
-        localStorage.setItem(HISTORY_KEY, JSON.stringify(items.slice(0, 10)));
-      } catch (_) {}
-    }
-
-    function renderHistory() {
-      const section = document.getElementById('historySection');
-      const list = document.getElementById('historyList');
-      const items = loadHistory();
-      if (!items.length) {
-        section.classList.remove('has-items');
-        list.innerHTML = '';
-        return;
-      }
-      section.classList.add('has-items');
-      list.innerHTML = items.map((item) => `
-        <div class="history-item">
-          <span><span class="history-iq">IQ ${item.iq}</span> · ${item.category}</span>
-          <span class="history-meta">${item.correct}/${item.total} · ${item.time} · ${item.date}</span>
-        </div>
-      `).join('');
-    }
-
-    document.getElementById('saveResultBtn').addEventListener('click', () => {
-      if (!lastResult) return;
-      const items = loadHistory();
-      items.unshift(lastResult);
-      saveHistory(items);
-      renderHistory();
-      const saveBtn = document.getElementById('saveResultBtn');
-      saveBtn.disabled = true;
-      document.getElementById('saveResultLabel').textContent = 'Zapisano!';
-    });
-
-    document.getElementById('downloadResultBtn').addEventListener('click', () => {
-      if (!lastResult) return;
-      const content = [
-        'Test IQ — Raport wyniku (poglądowy/rozrywkowy)',
-        '==============================================',
-        `Data: ${lastResult.date}`,
-        `Orientacyjne IQ: ${lastResult.iq} (${lastResult.category})`,
-        `Poprawne odpowiedzi: ${lastResult.correct} / ${lastResult.total}`,
-        `Czas rozwiązania: ${lastResult.time}`,
-        `Percentyl populacji: ${lastResult.percentile}`,
-        '',
-        'Uwaga: Wynik ma charakter wyłącznie poglądowy i rozrywkowy.'
-      ].join('\n');
-      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `wynik-iq-${lastResult.iq}.txt`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-    });
-
-    document.getElementById('clearHistoryBtn').addEventListener('click', () => {
-      try {
-        localStorage.removeItem(HISTORY_KEY);
-      } catch (_) {}
-      renderHistory();
-    });
-
-    // ---------- Przyciski ----------
-    document.getElementById('startBtn').addEventListener('click', startQuiz);
-    document.getElementById('restartBtn').addEventListener('click', startQuiz);
-
-    document.getElementById('reviewBtn').addEventListener('click', () => {
-      const sec = document.getElementById('reviewSection');
-      const isOpen = sec.classList.toggle('open');
-      document.getElementById('reviewBtnLabel').textContent = isOpen
-        ? 'Ukryj odpowiedzi i wyjaśnienia'
-        : 'Pokaż odpowiedzi i wyjaśnienia';
-    });
   </script>
 </body>
 </html>
