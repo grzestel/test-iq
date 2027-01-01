@@ -807,6 +807,76 @@
       line-height: 1.5;
     }
 
+    /* Saved Results History */
+    .history-section {
+      display: none;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    .history-section.has-items {
+      display: block;
+    }
+
+    .history-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .history-header h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .history-clear {
+      background: transparent;
+      border: none;
+      color: var(--error);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+
+    .history-clear:hover {
+      background: var(--error-container);
+    }
+
+    .history-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--bg);
+      border: 1px solid var(--outline-variant);
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 0.86rem;
+    }
+
+    .history-iq {
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .history-meta {
+      color: var(--on-surface-variant);
+      font-size: 0.82rem;
+    }
+
     .footer-disclaimer {
       text-align: center;
       font-size: 0.78rem;
@@ -995,6 +1065,22 @@
           </div>
 
           <div class="result-actions">
+            <button class="btn btn-tonal" id="saveResultBtn" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                <polyline points="7 3 7 8 15 8"></polyline>
+              </svg>
+              <span id="saveResultLabel">Zapisz wynik</span>
+            </button>
+            <button class="btn btn-outlined" id="downloadResultBtn" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Pobierz (.txt)</span>
+            </button>
             <button class="btn btn-tonal" id="reviewBtn" type="button">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
@@ -1009,6 +1095,14 @@
               </svg>
               <span>Rozwiąż ponownie</span>
             </button>
+          </div>
+
+          <div class="history-section" id="historySection">
+            <div class="history-header">
+              <h3>Zapisane wyniki</h3>
+              <button class="history-clear" id="clearHistoryBtn" type="button">Wyczyść historię</button>
+            </div>
+            <div class="history-list" id="historyList"></div>
           </div>
 
           <div class="review-section" id="reviewSection"></div>
@@ -1295,6 +1389,8 @@
     let remainingSec = TOTAL_TIME_SEC;
     let timerInterval = null;
     let startTimeMs = 0;
+    let lastResult = null;
+    const HISTORY_KEY = 'iq-test-history-v1';
 
     // ---------- Elementy DOM ----------
     const startScreen = document.getElementById('startScreen');
@@ -1622,11 +1718,108 @@
       document.getElementById('percentileVal').textContent = `${pct.toFixed(pct < 10 || pct > 90 ? 1 : 0)}%`;
       document.getElementById('interpretationText').textContent = interp.text;
 
+      lastResult = {
+        iq: estimatedIQ,
+        category: interp.label,
+        correct: correctCount,
+        total: QUESTIONS.length,
+        time: formatTime(elapsedSec),
+        percentile: `${pct.toFixed(pct < 10 || pct > 90 ? 1 : 0)}%`,
+        date: new Date().toLocaleString('pl-PL', {
+          day: '2-digit',
+          month: '2-digit',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        })
+      };
+
+      const saveBtn = document.getElementById('saveResultBtn');
+      saveBtn.disabled = false;
+      document.getElementById('saveResultLabel').textContent = 'Zapisz wynik';
+
       progressFill.style.width = '100%';
       renderGaussChart(estimatedIQ);
       renderReview();
+      renderHistory();
       showScreen(resultScreen);
     }
+
+    // ---------- Zapis wyniku w localStorage i eksport .txt ----------
+    function loadHistory() {
+      try {
+        const raw = localStorage.getItem(HISTORY_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveHistory(items) {
+      try {
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(items.slice(0, 10)));
+      } catch (_) {}
+    }
+
+    function renderHistory() {
+      const section = document.getElementById('historySection');
+      const list = document.getElementById('historyList');
+      const items = loadHistory();
+      if (!items.length) {
+        section.classList.remove('has-items');
+        list.innerHTML = '';
+        return;
+      }
+      section.classList.add('has-items');
+      list.innerHTML = items.map((item) => `
+        <div class="history-item">
+          <span><span class="history-iq">IQ ${item.iq}</span> · ${item.category}</span>
+          <span class="history-meta">${item.correct}/${item.total} · ${item.time} · ${item.date}</span>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('saveResultBtn').addEventListener('click', () => {
+      if (!lastResult) return;
+      const items = loadHistory();
+      items.unshift(lastResult);
+      saveHistory(items);
+      renderHistory();
+      const saveBtn = document.getElementById('saveResultBtn');
+      saveBtn.disabled = true;
+      document.getElementById('saveResultLabel').textContent = 'Zapisano!';
+    });
+
+    document.getElementById('downloadResultBtn').addEventListener('click', () => {
+      if (!lastResult) return;
+      const content = [
+        'Test IQ — Raport wyniku (poglądowy/rozrywkowy)',
+        '==============================================',
+        `Data: ${lastResult.date}`,
+        `Orientacyjne IQ: ${lastResult.iq} (${lastResult.category})`,
+        `Poprawne odpowiedzi: ${lastResult.correct} / ${lastResult.total}`,
+        `Czas rozwiązania: ${lastResult.time}`,
+        `Percentyl populacji: ${lastResult.percentile}`,
+        '',
+        'Uwaga: Wynik ma charakter wyłącznie poglądowy i rozrywkowy.'
+      ].join('\n');
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `wynik-iq-${lastResult.iq}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('clearHistoryBtn').addEventListener('click', () => {
+      try {
+        localStorage.removeItem(HISTORY_KEY);
+      } catch (_) {}
+      renderHistory();
+    });
 
     // ---------- Przyciski ----------
     document.getElementById('startBtn').addEventListener('click', startQuiz);
